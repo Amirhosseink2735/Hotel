@@ -17,26 +17,31 @@ class RegisterView(View):
 
     def post(self,request):
         form=RegisterForm(request.POST)
-        if form.is_valid():
-            cd=form.cleaned_data
-            try:
-                user=Customuser.objects.get(mobile_number=cd["mobile_number"])
-                messages.error(request,"شما قبلا ثبت نام کردید","danger")
-                return redirect("main:index")#عوضش کن با صفحهی ورود 
-            except:
-                user=Customuser.objects.create_user(
-                    mobile_number=cd["mobile_number"],
-                    email=cd["email"],
-                )
+        v=request.POST.get("m1")
+        if v=='ok':    
+            if form.is_valid():
+                cd=form.cleaned_data
+
+                try:
+                    user=Customuser.objects.get(mobile_number=cd["mobile_number"])
+                    messages.error(request,"شما قبلا ثبت نام کردید","danger")
+                    return redirect("main:index")#عوضش کن با صفحهی ورود 
+                except:
+                    user=Customuser.objects.create_user(
+                        mobile_number=cd["mobile_number"],
+                        email=cd["email"],
+                        )
                 
-                user.set_password(cd["password"])
-                user.save()
-                messages.success(request,"ثبت نام با موفقیت انجام شد ","success")
-                return redirect("main:index")#عوضش کن با صفحهی ورود 
+                    user.set_password(cd["password"])
+                    user.save()
+                    messages.success(request,"ثبت نام با موفقیت انجام شد ","success")
+                    return redirect("main:index")#عوضش کن با صفحهی ورود 
+            else:
+                messages.error(request,"فرم معتبر نمی باشد ","danger")
+                return redirect("accounts:register")
         else:
-            messages.error(request,"فرم معتبر نمی باشد ","danger")
+            messages.error(request,"با شرایط سایت موافقت کنید","danger")
             return redirect("accounts:register")
-        
 
             
             
