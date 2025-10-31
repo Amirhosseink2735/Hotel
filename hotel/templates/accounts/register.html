@@ -29,30 +29,38 @@
                         <img src="{{media_url}}img/logo/logo-dark.png" alt>
                         <p>حساب MyTrip خود را ایجاد کنید</p>
                     </div>
-                    <form action="#">
+                    <form action="" method="post">
+                        {% csrf_token %}
                         <div class="form-group">
-                            <label>اسم کامل</label>
+                            <label>شماره تلفن </label>
                             <div class="form-group-icon">
-                                <input type="text" class="form-control" placeholder="اسم شما">
-                                <i class="far fa-user"></i>
+                                {{form.mobile_number}}
+                                <i class="fas fa-phone"></i>
                             </div>
                         </div>
                         <div class="form-group">
                             <label>آدرس ایمیل</label>
                             <div class="form-group-icon">
-                                <input type="email" class="form-control" placeholder="ایمیل خود را وارد کنید">
+                                {{form.email}}
                                 <i class="far fa-envelope"></i>
                             </div>
                         </div>
                         <div class="form-group">
                             <label>رمز عبور</label>
                             <div class="form-group-icon">
-                                <input type="password" class="form-control" placeholder="رمز عبور را وارد کنید">
+                                {{form.password}}
+                                <i class="far fa-lock"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>تکرار رمز عبور</label>
+                            <div class="form-group-icon">
+                                {{form.re_password}}
                                 <i class="far fa-lock"></i>
                             </div>
                         </div>
                         <div class="form-check form-group">
-                            <input class="form-check-input" type="checkbox" value id="agree">
+                            <input class="form-check-input" type="checkbox" value id="agree" name="m1">
                             <label class="form-check-label" for="agree">
                                 من موافقم با <a href="#">شرایط استفاده از خدمات.</a>
                             </label>

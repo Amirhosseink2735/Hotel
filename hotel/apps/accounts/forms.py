@@ -42,3 +42,33 @@ class UserChangeForm(forms.ModelForm):
     class Meta:
         model=Customuser
         fields=["mobile_number","is_active","password","name","family","email","is_admin","is_superuser"]
+#----------------------------------------------------------------
+
+#برای فرم ثبت نام 
+
+class RegisterForm(forms.Form):
+    mobile_number=forms.CharField(label="",widget=forms.TextInput(attrs={"class":"form-control","placeholder":"شماره تلفن را وارد کنید","type":"text"}))
+    email=forms.CharField(label="",widget=forms.TextInput(attrs={"class":"form-control","placeholder":"ایمیل را وارد کنید ",'type':"email"}))
+    password=forms.CharField(label="",widget=forms.PasswordInput(attrs={"class":"form-control","placeholder":"رمز عبور را وارد کنید ","type":"password"}))
+    re_password=forms.CharField(label="",widget=forms.PasswordInput(attrs={"class":"form-control","placeholder":"تکرار رمز عبور را وارد کنید ","type":"password"}))
+
+    
+    def clean(self):
+        cleaned_data = super().clean()
+        pass1 = cleaned_data.get("password")
+        pass2 = cleaned_data.get("re_password")
+
+        if pass1 and pass2 and pass1 != pass2:
+            raise ValidationError("رمز عبور و تکرار آن یکسان نیست")
+
+        return cleaned_data
+
+
+
+
+
+
+
+
+
+
