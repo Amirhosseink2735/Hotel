@@ -8,7 +8,7 @@ from utils import FileUpload
 class CustomUserManager(BaseUserManager):
     
 
-    def create_user(self, mobile_number,active_code,password=None, name='', email='',family=''):
+    def create_user(self, mobile_number,active_code=None,password=None, name='', email='',family=''):
         user=self.model(
             name=name,
             mobile_number=mobile_number,
