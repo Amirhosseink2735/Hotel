@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+    <head>
+
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content>
+        <meta name="keywords" content>
+
+        <title>{% block title %}{% endblock title %}</title>
+
+        <link rel="icon" type="image/x-icon" href="assets/img/logo/favicon.png">
+
+        <link rel="stylesheet" href="{% static "assets/css/bootstrap.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/all-fontawesome.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/flaticon.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/animate.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/magnific-popup.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/owl.carousel.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/nice-select.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/jquery-ui.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/jquery.timepicker.min.css" %}">
+        <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+    </head>
+    <body>
+
+        {% include "partials/header.html" %}
+
+        {% block content %}
+        
+        
+        {% endblock content %}
+
+        {% include "partials/footer.html" %}
+
+
+
+
+
+
+
+
+        <a href="#" id="scroll-top"><i class="far fa-angle-up"></i></a>
+
+        <script data-cfasync="false"
+            src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script
+            src="{% static "assets/js/jquery-3.6.0.min.js" %}"></script>
+        <script src="{% static "assets/js/modernizr.min.js" %}"></script>
+        <script src="{% static "assets/js/bootstrap.bundle.min.js" %}"></script>
+        <script src="{% static "assets/js/imagesloaded.pkgd.min.js" %}"></script>
+        <script src="{% static "assets/js/jquery.magnific-popup.min.js" %}"></script>
+        <script src="{% static "assets/js/isotope.pkgd.min.js" %}"></script>
+        <script src="{% static "assets/js/jquery.appear.min.js" %}"></script>
+        <script src="{% static "assets/js/jquery.easing.min.js" %}"></script>
+        <script src="{% static "assets/js/owl.carousel.min.js" %}"></script>
+        <script src="{% static "assets/js/counter-up.js" %}"></script>
+        <script src="{% static "assets/js/masonry.pkgd.min.js" %}"></script>
+        <script src="{% static "assets/js/jquery.nice-select.min.js" %}"></script>
+        <script src="{% static "assets/js/jquery-ui.min.js" %}"></script>
+        <script src="{% static "assets/js/jquery.timepicker.min.js" %}"></script>
+        <script src="{% static "assets/js/wow.min.js" %}"></script>
+        <script src="{% static "assets/js/main.js" %}"></script>
+    </body>
+</html>
