@@ -44,7 +44,7 @@
                         </div>
                         <div class="account">
                             <a href="#"><i class="far fa-sign-in"></i>وارد شدن</a>
-                            <a href="#"><i class="far fa-user-tie"></i>ثبت نام</a>
+                            <a href="{% url "accounts:register" %}"><i class="far fa-user-tie"></i>ثبت نام</a>
                         </div>
                     </div>
                 </div>
@@ -54,7 +54,7 @@
     <div class="main-navigation">
         <nav class="navbar navbar-expand-lg">
             <div class="container">
-                <a class="navbar-brand" href="index.html">
+                <a class="navbar-brand" href="{% url "main:index" %}">
                     <img src="{{media_url}}img/logo/logo.png" class="logo-display" alt="logo">
                     <img src="{{media_url}}img/logo/logo-dark.png" class="logo-scrolled" alt="logo">
                 </a>
@@ -131,7 +131,7 @@
     <li><a class="dropdown-item" href="checkout.html">پرداخت</a></li>
     <li><a class="dropdown-item" href="booking-confirm.html">تایید رزرو</a></li>
     <li><a class="dropdown-item" href="login.html">وارد شدن</a></li>
-    <li><a class="dropdown-item" href="register.html">ثبت نام</a></li>
+    <li><a class="dropdown-item" href="{% url "accounts:register" %}">ثبت نام</a></li>
                                         </ul>
                                     </div>
                                     <div class="col-lg-3">
