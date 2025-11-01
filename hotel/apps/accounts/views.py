@@ -43,5 +43,10 @@ class RegisterView(View):
             messages.error(request,"با شرایط سایت موافقت کنید","danger")
             return redirect("accounts:register")
 
-            
+#-----------------------------------------------------------------------------
+#برای ورود
+class login_user(View):
+    def get(self,request):
+        
+        return render(request,"accounts/login.html")          
             

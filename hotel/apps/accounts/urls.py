@@ -5,6 +5,7 @@ import apps.accounts.views as vv
 app_name="accounts"
 urlpatterns = [
     path("register/",vv.RegisterView.as_view(),name="register"),
+    path("login/",vv.login_user.as_view(),name="login"),
     
     
 ]

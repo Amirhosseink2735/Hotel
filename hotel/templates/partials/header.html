@@ -43,7 +43,7 @@
                             </select>
                         </div>
                         <div class="account">
-                            <a href="#"><i class="far fa-sign-in"></i>وارد شدن</a>
+                            <a href="{% url "accounts:login" %}"><i class="far fa-sign-in"></i>وارد شدن</a>
                             <a href="{% url "accounts:register" %}"><i class="far fa-user-tie"></i>ثبت نام</a>
                         </div>
                     </div>
@@ -130,7 +130,7 @@
     <li><a class="dropdown-item" href="cart.html">سبد خرید من</a></li>
     <li><a class="dropdown-item" href="checkout.html">پرداخت</a></li>
     <li><a class="dropdown-item" href="booking-confirm.html">تایید رزرو</a></li>
-    <li><a class="dropdown-item" href="login.html">وارد شدن</a></li>
+    <li><a class="dropdown-item" href="{% url "accounts:login" %}">وارد شدن</a></li>
     <li><a class="dropdown-item" href="{% url "accounts:register" %}">ثبت نام</a></li>
                                         </ul>
                                     </div>
