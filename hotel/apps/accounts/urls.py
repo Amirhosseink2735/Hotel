@@ -6,6 +6,7 @@ app_name="accounts"
 urlpatterns = [
     path("register/",vv.RegisterView.as_view(),name="register"),
     path("login/",vv.login_user.as_view(),name="login"),
+    path("logout_user/",vv.logout_user,name="logout_user"),
     
     
 ]

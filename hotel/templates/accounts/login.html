@@ -33,28 +33,23 @@
                         <img src="{{media_url}}img/logo/logo-dark.png" alt>
                         <p>با حساب MyTrip خود وارد شوید</p>
                     </div>
-                    <form action="#">
+                    <form action="" method="post">
+                        {% csrf_token %}
                         <div class="form-group">
-                            <label>آدرس ایمیل</label>
+                            <label>شماره تلفن</label>
                             <div class="form-group-icon">
-                                <input type="email" class="form-control" placeholder="ایمیل خود را وارد کنید">
-                                <i class="far fa-envelope"></i>
+                                {{form.mobile_number}}
+                                <i class="fas fa-phone"></i>
                             </div>
                         </div>
                         <div class="form-group">
                             <label>رمز عبور</label>
                             <div class="form-group-icon">
-                                <input type="password" class="form-control" placeholder="رمز عبور را وارد کنید">
+                                {{form.password}}
                                 <i class="far fa-lock"></i>
                             </div>
                         </div>
                         <div class="d-flex justify-content-between mb-3">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value id="remember">
-                                <label class="form-check-label" for="remember">
-                                    مرا به یاد داشته باش
-                                </label>
-                            </div>
                             <a href="forgot-password.html" class="forgot-pass">رمز عبور را فراموش کرده اید؟</a>
                         </div>
                         <div class="d-flex align-items-center">

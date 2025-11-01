@@ -63,10 +63,15 @@ class RegisterForm(forms.Form):
 
         return cleaned_data
 
+#----------------------------------------------------------------
+#برای صفحه ورود 
+
+class LoginForm(forms.Form):
+    mobile_number=forms.CharField(label="",widget=forms.TextInput(attrs={"class":"form-control","placeholder":"شماره تلفن را وارد کنید","type":"text"}))
+    password=forms.CharField(label="",widget=forms.PasswordInput(attrs={"class":"form-control","placeholder":"رمز عبور را وارد کنید ","type":"password"}))
 
 
-
-
+#----------------------------------------------------------------
 
 
 

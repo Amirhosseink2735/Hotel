@@ -1,7 +1,7 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from django.views import View
 from .models import Customuser,Customer
-from .forms import RegisterForm
+from .forms import RegisterForm,LoginForm
 from django.contrib import messages
 from utils import create_random_code
 from django.contrib.auth import login,logout,authenticate
@@ -47,6 +47,38 @@ class RegisterView(View):
 #برای ورود
 class login_user(View):
     def get(self,request):
+        form=LoginForm()
+        return render(request,"accounts/login.html",{"form":form})         
+    
+    def post(self,request):
+        form=LoginForm(request.POST)
+        if form.is_valid():
+            cd=form.cleaned_data
+            user=authenticate(username=cd["mobile_number"],password=cd["password"])
+            if user:
+                next_url=request.GET.get("next")
+                login(request,user)
+                if next_url:
+                    messages.success(request,"با موفقیت وارد شدید!","success")
+                    return redirect(next_url)
+                else:
+                    messages.success(request,"با موفقیت وارد شدید!","success")
+                    return redirect("main:index")
+            else:
+                messages.error(request,"همچین کاربری وجود ندارد یا رمز عبور اشتباه می باشد ","danger")
+                return redirect("main:index")
+        else:
+            messages.error(request,"فرم معتبر نمی باشد ","danger")
+            return redirect("accounts:login")
         
-        return render(request,"accounts/login.html")          
+#-----------------------------------------------------------------------------
+
+#برای خارج شدن کاربر
+def logout_user(request):
+    logout(request)
+    return redirect("main:index")
+       
+#-----------------------------------------------------------------------------      
+                    
+             
             
