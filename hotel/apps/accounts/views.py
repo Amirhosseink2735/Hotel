@@ -1,7 +1,7 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from django.views import View
 from .models import Customuser,Customer
-from .forms import RegisterForm,LoginForm
+from .forms import RegisterForm,LoginForm,ForgotForm
 from django.contrib import messages
 from utils import create_random_code
 from django.contrib.auth import login,logout,authenticate
@@ -79,6 +79,16 @@ def logout_user(request):
     return redirect("main:index")
        
 #-----------------------------------------------------------------------------      
-                    
+#برای فراموشی رمز عبور 
+
+class ForgotPassword(View):
+    def get(self,request):
+        form=ForgotForm()
+        
+        return render(request,"accounts/forgot_password.html",{"form":form})
+
+
+#-----------------------------------------------------------------------------      
+      
              
             

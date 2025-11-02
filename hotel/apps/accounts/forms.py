@@ -73,6 +73,10 @@ class LoginForm(forms.Form):
 
 #----------------------------------------------------------------
 
+#برای فرم فراموشی رمز عبور 
+class ForgotForm(forms.Form):
+    mobile_number=forms.CharField(label="",widget=forms.TextInput(attrs={"class":"form-control","placeholder":"شماره تلفن را وارد کنید","type":"text"}))
+    
 
 
 
