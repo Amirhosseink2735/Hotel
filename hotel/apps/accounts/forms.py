@@ -78,6 +78,10 @@ class ForgotForm(forms.Form):
     mobile_number=forms.CharField(label="",widget=forms.TextInput(attrs={"class":"form-control","placeholder":"شماره تلفن را وارد کنید","type":"text"}))
     
 
-
+#----------------------------------------------------------------
+#فرم اعتبار سنجی 
+class Verify_Form(forms.Form):
+    acitve_code=forms.CharField(label="",widget=forms.TextInput(attrs={"class":"form-control","placeholder":"کد فعالسازی را وارد کنید ","type":"text"}))
+    
 
 

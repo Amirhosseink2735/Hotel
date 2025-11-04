@@ -1,7 +1,7 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from django.views import View
 from .models import Customuser,Customer
-from .forms import RegisterForm,LoginForm,ForgotForm
+from .forms import RegisterForm,LoginForm,ForgotForm,Verify_Form
 from django.contrib import messages
 from utils import create_random_code
 from django.contrib.auth import login,logout,authenticate
@@ -86,9 +86,61 @@ class ForgotPassword(View):
         form=ForgotForm()
         
         return render(request,"accounts/forgot_password.html",{"form":form})
+    
+    def post(self,request):
+        form=ForgotForm(request.POST)
+        if form.is_valid():
+            cd=form.cleaned_data 
+            request.session["user_session"]={
+                "mobile_number":cd["mobile_number"],
+            }
+            try:
+                user=get_object_or_404(Customuser,mobile_number=cd["mobile_number"])
+                if user:
+                    user.active_code=create_random_code(5)
+                    user.save()
+                    messages.success(request,"لطفا کد ارسالی را وارد کنید ","success")
+                    return redirect("accounts:verify_user")
+            except:
+                
+                messages.error(request,"همچین کاربری قبلا ثبت نام نکرده است !","danger")
+                return redirect("accounts:register")
+        else:
+            messages.error(request,"فرم معتبر نمی باشد","danger")
+            return redirect("accounts:forgot_password")
+            
 
 
 #-----------------------------------------------------------------------------      
+
+#برای اعبار سنجی 
+class Verify_user(View):
+    def get(self,request):  
+        form=Verify_Form()
+        return render(request,"accounts/verify_user.html",{"form":form})
+    
+    def post(self,request):
+        form=Verify_Form(request.POST)
+        if form .is_valid():
+            cd=form.cleaned_data
+            user_session=request.session["user_session"]
+            user=get_object_or_404(Customuser,mobile_number=user_session["mobile_number"])
+            if user.active_code==cd["acitve_code"]:
+                user.active_code=create_random_code(5)
+                user.save()
+                messages.success(request,"کد فعالسازی معتبر می باشد ","success")
+                return redirect("main:index")#ببر صفحه تعویض رمز 
+            else:
+                messages.error(request,"کد فعالسازی معتبر نمی باشد")
+                return redirect("accounts:verify_user")
+            
+        else:
+            messages.error(request,"فرم معتبر نمی باشد ","danger")
+            return redirect("accounts:register")            
+        
       
+             
+     
+#-----------------------------------------------------------------------------            
              
             
