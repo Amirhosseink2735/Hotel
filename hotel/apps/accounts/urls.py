@@ -9,6 +9,7 @@ urlpatterns = [
     path("logout_user/",vv.logout_user,name="logout_user"),
     path("forgot_password/",vv.ForgotPassword.as_view(),name="forgot_password"),
     path("verify_user/",vv.Verify_user.as_view(),name="verify_user"),
+    path("change_password/",vv.Change_Password.as_view(),name="change_password"),
     
     
 ]

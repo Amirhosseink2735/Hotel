@@ -84,4 +84,24 @@ class Verify_Form(forms.Form):
     acitve_code=forms.CharField(label="",widget=forms.TextInput(attrs={"class":"form-control","placeholder":"کد فعالسازی را وارد کنید ","type":"text"}))
     
 
+#----------------------------------------------------------------
+#فرم تغییر رمز 
 
+class ChangePassForm(forms.Form):
+    password=forms.CharField(label="",widget=forms.PasswordInput(attrs={"class":"form-control","placeholder":"رمز عبور را وارد کنید ","type":"password"}))
+    re_password=forms.CharField(label="",widget=forms.PasswordInput(attrs={"class":"form-control","placeholder":"تکرار رمز عبور را وارد کنید ","type":"password"}))
+
+    def clean(self):
+        cleaned_data = super().clean()
+        pass1 = cleaned_data.get("password")
+        pass2 = cleaned_data.get("re_password")
+
+        if pass1 and pass2 and pass1 != pass2:
+            raise ValidationError("رمز عبور و تکرار آن یکسان نیست")
+
+        return cleaned_data
+
+
+
+
+#----------------------------------------------------------------

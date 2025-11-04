@@ -1,7 +1,7 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from django.views import View
 from .models import Customuser,Customer
-from .forms import RegisterForm,LoginForm,ForgotForm,Verify_Form
+from .forms import RegisterForm,LoginForm,ForgotForm,Verify_Form,ChangePassForm
 from django.contrib import messages
 from utils import create_random_code
 from django.contrib.auth import login,logout,authenticate
@@ -129,7 +129,7 @@ class Verify_user(View):
                 user.active_code=create_random_code(5)
                 user.save()
                 messages.success(request,"کد فعالسازی معتبر می باشد ","success")
-                return redirect("main:index")#ببر صفحه تعویض رمز 
+                return redirect("accounts:change_password")
             else:
                 messages.error(request,"کد فعالسازی معتبر نمی باشد")
                 return redirect("accounts:verify_user")
@@ -142,5 +142,33 @@ class Verify_user(View):
              
      
 #-----------------------------------------------------------------------------            
-#برای تغییر رمز عبور پس از احراز هویت             
-            
+#برای تغییر رمز عبور پس از احراز هویت 
+
+class Change_Password(View):
+    def get(self,request):
+        form=ChangePassForm()
+        return render(request,"accounts/change_password.html",{"form":form})    
+    
+    def post(self,request):
+        form=ChangePassForm(request.POST)
+        if form.is_valid():
+            cd=form.cleaned_data
+            user_session=request.session["user_session"]
+            user=Customuser.objects.get(mobile_number=user_session["mobile_number"])
+            if cd["password"]==cd["re_password"]:
+                user.set_password(cd["password"])
+                user.save()
+                messages.success(request,"رمز عبور با موفقیت تغییر یافت ","success")
+                return redirect("accounts:login")
+            else:
+                messages.error(request,"رمز عبور و تکرار ان باهم برابر نیست ","danger")
+                return redirect("accounts:change_password")
+        else:
+            messages.error(request,"فرم نامعتبر است ","danger")
+            return redirect("accounts:change_password")
+                 
+
+#-----------------------------------------------------------------------------  
+
+
+
