@@ -9,7 +9,7 @@ class City(models.Model):
     city_name=models.CharField(verbose_name="شهر",max_length=30)
     file_upload=FileUpload("img","city")
     image_name=models.ImageField(upload_to=file_upload.upload_to,verbose_name="تصویر شهر")
-    
+    is_active=models.BooleanField(verbose_name="وضعیت فعال /غیر فعال",default=True)
     
     def __str__(self):
         return self.city_name
@@ -56,6 +56,7 @@ class Hotel(models.Model):
     count_of_livingrooms=models.PositiveIntegerField(verbose_name="تعداد پذیرایی",default=1)
     file_upload=FileUpload("img","hotel")
     image_name=models.ImageField(verbose_name="تصویر اصلی هتل ",upload_to=file_upload.upload_to)
+    is_active=models.BooleanField(verbose_name="وضعیت فعال /غیر فعال",default=True)
 
     
     def __str__(self):
@@ -82,7 +83,8 @@ class HotelRoom(models.Model):
 #------------------------------------------------------------------------------
 
 class RoomGallery(models.Model):
-    room=models.ForeignKey(Room,on_delete=models.CASCADE,verbose_name='اتاق',related_name="room_gallery")
+    room=models.ForeignKey(Hotel,on_delete=models.CASCADE,verbose_name='اتاق',related_name="room_gallery",null=True,blank=True)
+    
     file_upload=FileUpload("img","hotel")
     image_name=models.ImageField(verbose_name="گالری هتل ",upload_to=file_upload.upload_to)
 
