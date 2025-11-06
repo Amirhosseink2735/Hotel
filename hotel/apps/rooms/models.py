@@ -1,3 +1,82 @@
 from django.db import models
+from django.utils import timezone
+from utils import FileUpload
 
-# Create your models here.
+#---------------------------------------------------------------------------
+
+
+class City(models.Model):
+    city_name=models.CharField(verbose_name="شهر",max_length=30)
+    file_upload=FileUpload("img","city")
+    image_name=models.ImageField(upload_to=file_upload.upload_to,verbose_name="تصویر شهر")
+    
+    
+    def __str__(self):
+        return self.city_name
+    
+    class Meta:
+        verbose_name="شهر "
+        verbose_name_plural="شهرها"
+        
+
+
+#------------------------------------------------------------------------------
+class Room(models.Model):
+    rooms_type=models.CharField(verbose_name="نوع اتاق ها ",max_length=30)
+    
+    
+    def __str__(self):
+        return self.rooms_type
+    
+    class Meta:
+        verbose_name="انواع اتاق "
+        verbose_name_plural="نوع های اتاق ها "
+        
+#------------------------------------------------------------------------------
+class Hotel_Group(models.Model):
+    group_title=models.CharField(verbose_name="گروه هتل ",max_length=300)
+    file_upload=FileUpload("img","grouphotel")
+    image_name=models.ImageField(verbose_name="تصویر گروه هتل ",upload_to=file_upload.upload_to)
+    
+    def __str__(self):
+        return self.group_title
+    
+    class Meta:
+        verbose_name="گروه هتل "
+        verbose_name_plural="گروهای هتل "
+        
+
+#------------------------------------------------------------------------------
+
+class Hotel(models.Model):
+    hotel_name=models.CharField(max_length=60,verbose_name="نام هتل")
+    address=models.TextField(verbose_name="ادرس هتل :")
+    city=models.ForeignKey(City,on_delete=models.CASCADE,verbose_name="شهر هتل",related_name="city_of_hotel")
+    hotel_group=models.ForeignKey(Hotel_Group,on_delete=models.CASCADE,verbose_name="گروه هتل ",related_name="group_of_hotel")
+    count_of_livingrooms=models.PositiveIntegerField(verbose_name="تعداد پذیرایی",default=1)
+    file_upload=FileUpload("img","hotel")
+    image_name=models.ImageField(verbose_name="تصویر اصلی هتل ",upload_to=file_upload.upload_to)
+
+    
+    def __str__(self):
+        return f"{self.hotel_name} _ {self.city}"
+    
+    class Meta:
+        verbose_name='هتل'
+        verbose_name_plural="هتل ها"
+    
+    
+#------------------------------------------------------------------------------
+class HotelRoom(models.Model):
+    hotel = models.ForeignKey(Hotel, on_delete=models.CASCADE, related_name="hotel_rooms")
+    room_type = models.ForeignKey(Room, on_delete=models.CASCADE, related_name="room_hotels")
+    count = models.PositiveIntegerField(verbose_name="تعداد این اتاق در هتل")
+    price = models.PositiveIntegerField(verbose_name="قیمت هر شب برای این نوع اتاق")
+
+    def __str__(self):
+        return f"{self.hotel} - {self.room_type}"
+    
+    class Meta:
+        verbose_name="مشخصات اتاق هتل ها "
+        verbose_name_plural="مشخصات اتاق های هتل ها "
+#------------------------------------------------------------------------------
