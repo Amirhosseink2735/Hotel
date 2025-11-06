@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.db.models import Q
 from django.views import View
-from .models import Hotel,Hotel_Group,HotelRoom,Room
+from .models import Hotel,Hotel_Group,HotelRoom,Room,City
 
 
 
@@ -21,7 +21,10 @@ def popular_hotel(request):
 
 
 #-------------------------------------------------------------
-
+#برای محبوب ترین مقاصد 
+def popular_destinations(request):
+    citys=City.objects.filter(Q(is_active=True))[:8]
+    return render(request,"rooms/popular_destinations.html",{"citys":citys})
 
 
 

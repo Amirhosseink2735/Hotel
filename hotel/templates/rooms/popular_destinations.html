@@ -1,0 +1,33 @@
+   <div class="destination-area py-120">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mx-auto wow fadeInDown" data-wow-duration="1s" data-wow-delay=".25s">
+                    <div class="site-heading text-center">
+                        <span class="site-title-tagline">مقصد</span>
+                        <h2 class="site-title">محبوب ترین مقاصد ما</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row align-items-center">
+                {% for city in citys  %}
+                <div class="col-md-6 col-lg-3">
+                    <div class="destination-item wow fadeInUp" data-wow-duration="1s" data-wow-delay=".50s">
+                        <div class="destination-img">
+                            <img src="{{media_url}}{{city.image_name}}" alt>
+                        </div>
+                        <div class="destination-info">
+                            <h4>{{city.city_name}}</h4>
+
+                            <div class="destination-more-info">
+                                <ul>
+                                    <li><i class="far fa-hotel"></i> 35 هتل ها</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <a href="#" class="destination-btn"><i class="far fa-arrow-left"></i></a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>

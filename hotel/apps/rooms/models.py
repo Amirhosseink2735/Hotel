@@ -66,6 +66,10 @@ class Hotel(models.Model):
     register_date=models.DateTimeField(auto_now_add=True,verbose_name="تاریخ درج")
     published_date=models.DateTimeField(auto_now=True,verbose_name="تارخ اخرین بروزرسانی")
     
+    
+    
+    
+    
     def __str__(self):
         return f"{self.hotel_name} "
     
