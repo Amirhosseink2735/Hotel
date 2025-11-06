@@ -23,7 +23,8 @@ class City(models.Model):
 #------------------------------------------------------------------------------
 class Room(models.Model):
     rooms_type=models.CharField(verbose_name="نوع اتاق ها ",max_length=30)
-    
+    file_upload=FileUpload("img","room")
+    image_name=models.ImageField(upload_to=file_upload.upload_to,verbose_name="تصویر ",null=True,blank=True)
     
     def __str__(self):
         return self.rooms_type
@@ -37,6 +38,7 @@ class Hotel_Group(models.Model):
     group_title=models.CharField(verbose_name="گروه هتل ",max_length=300)
     file_upload=FileUpload("img","grouphotel")
     image_name=models.ImageField(verbose_name="تصویر گروه هتل ",upload_to=file_upload.upload_to)
+    slug=models.SlugField(max_length=200,null=True)
     
     def __str__(self):
         return self.group_title
@@ -57,10 +59,10 @@ class Hotel(models.Model):
     file_upload=FileUpload("img","hotel")
     image_name=models.ImageField(verbose_name="تصویر اصلی هتل ",upload_to=file_upload.upload_to)
     is_active=models.BooleanField(verbose_name="وضعیت فعال /غیر فعال",default=True)
-
+    slug=models.SlugField(max_length=200,null=True)
     
     def __str__(self):
-        return f"{self.hotel_name} _ {self.city}"
+        return f"{self.hotel_name} "
     
     class Meta:
         verbose_name='هتل'
@@ -74,8 +76,7 @@ class HotelRoom(models.Model):
     count = models.PositiveIntegerField(verbose_name="تعداد این اتاق در هتل")
     price = models.PositiveIntegerField(verbose_name="قیمت هر شب برای این نوع اتاق")
 
-    def __str__(self):
-        return f"{self.hotel} - {self.room_type}"
+
     
     class Meta:
         verbose_name="مشخصات اتاق هتل ها "
@@ -88,8 +89,7 @@ class RoomGallery(models.Model):
     file_upload=FileUpload("img","hotel")
     image_name=models.ImageField(verbose_name="گالری هتل ",upload_to=file_upload.upload_to)
 
-    def __str__(self):
-        return self.room
+ 
 
     
     class Meta:
