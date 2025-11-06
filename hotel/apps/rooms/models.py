@@ -80,3 +80,20 @@ class HotelRoom(models.Model):
         verbose_name="مشخصات اتاق هتل ها "
         verbose_name_plural="مشخصات اتاق های هتل ها "
 #------------------------------------------------------------------------------
+
+class RoomGallery(models.Model):
+    room=models.ForeignKey(Room,on_delete=models.CASCADE,verbose_name='اتاق',related_name="room_gallery")
+    file_upload=FileUpload("img","hotel")
+    image_name=models.ImageField(verbose_name="گالری هتل ",upload_to=file_upload.upload_to)
+
+    def __str__(self):
+        return self.room
+
+    
+    class Meta:
+        verbose_name="گالری اتاق "
+        verbose_name_plural="گالری ها اتاق"
+        
+
+#---------------------------------------------------------------------------------
+
