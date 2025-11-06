@@ -5,6 +5,7 @@ app_name="rooms"
 
 urlpatterns = [
     path("popular_room_type/",vv.popular_room_type,name="popular_room_type"),
+    path("popular_hotel/",vv.popular_hotel,name="popular_hotel"),
     
 
 ]
