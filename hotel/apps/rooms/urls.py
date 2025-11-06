@@ -4,5 +4,7 @@ import apps.rooms.views as vv
 app_name="rooms"
 
 urlpatterns = [
+    path("popular_room_type/",vv.popular_room_type,name="popular_room_type"),
+    
 
 ]

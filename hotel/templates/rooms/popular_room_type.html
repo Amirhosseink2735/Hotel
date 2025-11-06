@@ -1,0 +1,22 @@
+    <div class="room-type pb-120">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mx-auto wow fadeInDown" data-wow-duration="1s" data-wow-delay=".25s">
+                    <div class="site-heading text-center">
+                        <span class="site-title-tagline">نوع اتاق</span>
+                        <h2 class="site-title">محبوب ما نوع اتاق</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                {% for type in types %}
+                <div class="col-md-4">
+                    <div class="room-type-item wow fadeInUp" data-wow-duration="1s" data-wow-delay=".25s">
+                        <img src="{{media_url}}{{type.image_name}}" alt>
+                        <a href="#" class="theme-btn">{{type.rooms_type}}<i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>

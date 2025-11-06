@@ -8,6 +8,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path("",include("apps.main.urls",namespace="main")),
     path("accounts/",include("apps.accounts.urls",namespace="accounts")),
-    path("rooms",include("apps.rooms.urls",namespace="rooms")),
+    path("rooms/",include("apps.rooms.urls",namespace="rooms")),
     
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

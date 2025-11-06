@@ -4,6 +4,7 @@
 {% block title %}صفحهی اصلی{% endblock title %}
 
 
+{% load render_partial %}
 
 
 {% block content %}
@@ -209,40 +210,7 @@
         </div>
     </div>
 
-
-    <div class="room-type pb-120">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-6 mx-auto wow fadeInDown" data-wow-duration="1s" data-wow-delay=".25s">
-                    <div class="site-heading text-center">
-                        <span class="site-title-tagline">نوع اتاق</span>
-                        <h2 class="site-title">محبوب ما نوع اتاق</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="room-type-item wow fadeInUp" data-wow-duration="1s" data-wow-delay=".25s">
-                        <img src="{{media_url}}img/hotel/room/01.jpg" alt>
-                        <a href="#" class="theme-btn">اتاق تک خواب<i class="fas fa-arrow-left"></i></a>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="room-type-item wow fadeInUp" data-wow-duration="1s" data-wow-delay=".50s">
-                        <img src="{{media_url}}img/hotel/room/02.jpg" alt>
-                        <a href="#" class="theme-btn">اتاق 2 خواب<i class="fas fa-arrow-left"></i></a>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="room-type-item wow fadeInUp" data-wow-duration="1s" data-wow-delay=".75s">
-                        <img src="{{media_url}}img/hotel/room/03.jpg" alt>
-                        <a href="#" class="theme-btn">اتاق لوکس<i class="fas fa-arrow-left"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
+    {% render_partial "rooms:popular_room_type" %}
 
     <div class="hotel-area bg py-120">
         <div class="container">

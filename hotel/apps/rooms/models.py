@@ -25,6 +25,9 @@ class Room(models.Model):
     rooms_type=models.CharField(verbose_name="نوع اتاق ها ",max_length=30)
     file_upload=FileUpload("img","room")
     image_name=models.ImageField(upload_to=file_upload.upload_to,verbose_name="تصویر ",null=True,blank=True)
+    register_date=models.DateTimeField(auto_now_add=True,verbose_name="تاریخ درج")
+    published_date=models.DateTimeField(auto_now=True,verbose_name="تارخ اخرین بروزرسانی")
+    is_active=models.BooleanField(verbose_name="وضعیت فعال /غیر فعال",default=True)
     
     def __str__(self):
         return self.rooms_type
@@ -60,6 +63,8 @@ class Hotel(models.Model):
     image_name=models.ImageField(verbose_name="تصویر اصلی هتل ",upload_to=file_upload.upload_to)
     is_active=models.BooleanField(verbose_name="وضعیت فعال /غیر فعال",default=True)
     slug=models.SlugField(max_length=200,null=True)
+    register_date=models.DateTimeField(auto_now_add=True,verbose_name="تاریخ درج")
+    published_date=models.DateTimeField(auto_now=True,verbose_name="تارخ اخرین بروزرسانی")
     
     def __str__(self):
         return f"{self.hotel_name} "
