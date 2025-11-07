@@ -46,10 +46,14 @@ class Show_hotel_with_type_of_room(View):
 #-------------------------------------------------------------
 #برای جزعیات هتل 
 class Hotel_Details(View):
-    def get(self,request):
+    def get(self,request,slug):
+        hotel=get_object_or_404(Hotel,slug=slug)
+
+        context={
+            "hotel":hotel,
+        }
         
-        
-        return render(request,"rooms/hotel_details.html")
+        return render(request,"rooms/rooms_list.html",context)
 
 
 

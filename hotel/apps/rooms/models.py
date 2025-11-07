@@ -1,6 +1,7 @@
 from django.db import models
 from django.utils import timezone
 from utils import FileUpload
+from django.urls import reverse
 
 #---------------------------------------------------------------------------
 
@@ -90,15 +91,22 @@ class Hotel(models.Model):
     star=models.IntegerField(default=1,verbose_name="تعداد ستاره هتل ")
     features=models.ManyToManyField(Feature,through="hotelFeature")
     
-    
-    
-    
     def __str__(self):
         return f"{self.hotel_name} "
+    
+    
     
     class Meta:
         verbose_name='هتل'
         verbose_name_plural="هتل ها"
+    
+    
+    def get_absolute_url(self):
+        return reverse("rooms:hotel_details", kwargs={"slug": self.slug})
+    
+    
+    
+    
     
     
 #------------------------------------------------------------------------------

@@ -14,10 +14,10 @@
                     <div class="hotel-img">
                         <span class="badge">ویژه</span>
                         <img src="{{media_url}}{{hotel.image_name}}" title="{{hotel.hotel_name}}" alt>
-                        <a href="#" class="add-wishlist"><i class="far fa-heart"></i></a>
+                        <a href="{{hotel.get_absolute_url}}" class="add-wishlist"><i class="far fa-heart"></i></a>
                     </div>
                     <div class="hotel-content" dir="rtl">
-                        <h4 class="hotel-title"><a href="#">{{hotel.hotel_name}}</a></h4>
+                        <h4 class="hotel-title"><a href="{{hotel.get_absolute_url}}">{{hotel.hotel_name}}</a></h4>
                         <p><i class="far fa-location-dot"></i> {{hotel.address}}</p>
 
                     </div>
