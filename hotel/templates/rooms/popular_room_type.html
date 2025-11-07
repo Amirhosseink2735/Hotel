@@ -13,7 +13,7 @@
                 <div class="col-md-4">
                     <div class="room-type-item wow fadeInUp" data-wow-duration="1s" data-wow-delay=".25s">
                         <img src="{{media_url}}{{type.image_name}}" alt>
-                        <a href="#" class="theme-btn">{{type.rooms_type}}<i class="fas fa-arrow-left"></i></a>
+                        <a href="{% url "rooms:show_hotel_with_type_of_room" slug=type.slug %}" class="theme-btn">{{type.rooms_type}}<i class="fas fa-arrow-left"></i></a>
                     </div>
                 </div>
                 {% endfor %}

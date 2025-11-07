@@ -7,6 +7,6 @@ urlpatterns = [
     path("popular_room_type/",vv.popular_room_type,name="popular_room_type"),
     path("popular_hotel/",vv.popular_hotel,name="popular_hotel"),
     path("popular_destinations/",vv.popular_destinations,name="popular_destinations"),
-    
+    path("show_hotel_with_type_of_room/<slug:slug>",vv.Show_hotel_with_type_of_room.as_view(),name="show_hotel_with_type_of_room"),
 
 ]

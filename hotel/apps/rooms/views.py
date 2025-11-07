@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render,get_object_or_404
 from django.db.models import Q
 from django.views import View
 from .models import Hotel,Hotel_Group,HotelRoom,Room,City
@@ -28,4 +28,21 @@ def popular_destinations(request):
 
 
 #-------------------------------------------------------------
+
+#برای نشان دادن هتل ها براساس نوع تخت هایشان 
+class Show_hotel_with_type_of_room(View):
+    def get(self,request,slug):
+        type1=get_object_or_404(Room,slug=slug)
+        hotels=Hotel.objects.filter(hotel_rooms__room_type=type1).distinct()
+        count=Hotel.objects.filter(hotel_rooms__room_type=type1).count()
+        context={
+            "hotels":hotels,
+            "count":count,
+        }    
+        
+        return render(request,"rooms/show_hotels.html",context)
+        
+
+#-------------------------------------------------------------
+     
 
