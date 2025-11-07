@@ -64,11 +64,22 @@ class Hotel_Details(View):
 
 #-------------------------------------------------------------
 #برای هتل های موجود در شهر 
+
 class Hotels_in_City(View):
     def get(self,request,slug):
+        city=get_object_or_404(City,slug=slug)
+        hotels=city.city_of_hotel.all()
+        count=city.city_of_hotel.all().count()
+        context={
+            "hotels":hotels,
+            "count":count,
+        }
+
+        return render(request,"rooms/show_hotels.html",{"hotels":hotels})
         
-        return render(request,"rooms/show_hotels.html")
-        
+#-------------------------------------------------------------
+
+
 
 
 

@@ -359,7 +359,7 @@
                                     <a href="#" class="add-wishlist"><i class="far fa-heart"></i></a>
                                 </div>
                                 <div class="hotel-content">
-                                    <h4 class="hotel-title"><a href="#">{{hotel.hotel_name}}</a></h4>
+                                    <h4 class="hotel-title"><a href="{% url "rooms:hotel_details" slug=hotel.slug %}">{{hotel.hotel_name}}</a></h4>
                                     <p><i class="far fa-location-dot"></i>{{hotel.address}}</p>
                                     <div class="hotel-bottom">
 
