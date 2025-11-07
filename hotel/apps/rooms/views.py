@@ -48,7 +48,7 @@ class Show_hotel_with_type_of_room(View):
 class Hotel_Details(View):
     def get(self,request,slug):
         hotel=get_object_or_404(Hotel,slug=slug)
-
+        #از اینجا
         context={
             "hotel":hotel,
         }
