@@ -10,6 +10,14 @@ class City(models.Model):
     file_upload=FileUpload("img","city")
     image_name=models.ImageField(upload_to=file_upload.upload_to,verbose_name="تصویر شهر")
     is_active=models.BooleanField(verbose_name="وضعیت فعال /غیر فعال",default=True)
+   
+    #شمارش هتل های در یک شهر
+    def count_hotel(self):
+        c=0
+        for hotel in self.city_of_hotel.all():
+            c=c+1
+            
+        return c
     
     def __str__(self):
         return self.city_name
@@ -28,6 +36,9 @@ class Room(models.Model):
     register_date=models.DateTimeField(auto_now_add=True,verbose_name="تاریخ درج")
     published_date=models.DateTimeField(auto_now=True,verbose_name="تارخ اخرین بروزرسانی")
     is_active=models.BooleanField(verbose_name="وضعیت فعال /غیر فعال",default=True)
+    
+    
+
     
     def __str__(self):
         return self.rooms_type

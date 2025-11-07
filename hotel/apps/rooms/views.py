@@ -27,5 +27,5 @@ def popular_destinations(request):
     return render(request,"rooms/popular_destinations.html",{"citys":citys})
 
 
-
+#-------------------------------------------------------------
 
