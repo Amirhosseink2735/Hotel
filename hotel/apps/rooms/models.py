@@ -54,6 +54,8 @@ class Hotel_Group(models.Model):
     image_name=models.ImageField(verbose_name="تصویر گروه هتل ",upload_to=file_upload.upload_to)
     slug=models.SlugField(max_length=200,null=True)
     
+    
+    
     def __str__(self):
         return self.group_title
     
@@ -63,7 +65,16 @@ class Hotel_Group(models.Model):
         
 
 #------------------------------------------------------------------------------
+class Feature(models.Model):
+    feature_name=models.CharField(max_length=100,verbose_name="نام ویزگی")
 
+    def __str__(self):
+        return self.feature_name
+    class Meta:
+        verbose_name="ویزگی"
+        verbose_name_plural="ویزگی ها"
+        
+#------------------------------------------------------------------------------
 class Hotel(models.Model):
     hotel_name=models.CharField(max_length=60,verbose_name="نام هتل")
     address=models.TextField(verbose_name="ادرس هتل :")
@@ -76,7 +87,8 @@ class Hotel(models.Model):
     slug=models.SlugField(max_length=200,null=True)
     register_date=models.DateTimeField(auto_now_add=True,verbose_name="تاریخ درج")
     published_date=models.DateTimeField(auto_now=True,verbose_name="تارخ اخرین بروزرسانی")
-    
+    star=models.IntegerField(default=1,verbose_name="تعداد ستاره هتل ")
+    features=models.ManyToManyField(Feature,through="hotelFeature")
     
     
     
@@ -119,3 +131,30 @@ class RoomGallery(models.Model):
 
 #---------------------------------------------------------------------------------
 
+        
+class FeatureValue(models.Model):
+    value_title=models.CharField(max_length=100,verbose_name="مقدار ویزگی")
+    feature=models.ForeignKey(Feature,on_delete=models.CASCADE,verbose_name="ویزگی",related_name="feature_values")
+    
+    def __str__(self):
+        return f"{self.id}  {self.value_title}"
+    
+    class Meta:
+        verbose_name="مقدار ویزگی"
+        verbose_name_plural="مقدار ویزگی ها"
+#---------------------------------------------------------------------------------
+class HotelFeature(models.Model):
+    hotel=models.ForeignKey(Hotel,on_delete=models.CASCADE,verbose_name="هتل",related_name="hotel_feature")
+    feature=models.ForeignKey(Feature,on_delete=models.CASCADE,verbose_name="ویزگی")
+    value=models.CharField(max_length=100,verbose_name="مقدار ویزگی هتل ")
+    filter_value=models.ForeignKey(FeatureValue,null=True,blank=True,on_delete=models.CASCADE,verbose_name="مقدار فیلتر")
+    
+    def __str__(self):
+        return f"{self.hotel} - {self.feature} : {self.value}"
+    
+    
+    class Meta:
+        verbose_name="ویزگی هتل"
+        verbose_name_plural="ویزگی های هتل ها "
+        
+#---------------------------------------------------------------------------------        

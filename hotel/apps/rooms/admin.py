@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import City,Room,Hotel_Group,Hotel,HotelRoom,RoomGallery
+from .models import City,Room,Hotel_Group,Hotel,HotelRoom,RoomGallery,FeatureValue,Feature,HotelFeature
 
 
 #-------------------------------------------------------------------------
@@ -30,6 +30,10 @@ class Room_gallery_inline(admin.TabularInline):
     model=RoomGallery
     extra=3
 
+class HotelFeatureAdmin(admin.TabularInline):
+    model=HotelFeature   
+
+
 def active_hotel(modeladmin,request,queryset):
     res=queryset.update(is_active=True)
     message=f"تعداد {res}فعال شد "
@@ -46,12 +50,31 @@ class HotelAdmin(admin.ModelAdmin):
     list_display=("hotel_name","is_active","hotel_group","count_of_livingrooms","city")
     list_filter=("is_active","hotel_group")
     list_editable=("is_active",)
-    inlines=[Hotel_room_inline,Room_gallery_inline]
+    inlines=[Hotel_room_inline,Room_gallery_inline,HotelFeatureAdmin]
     actions=[active_hotel,de_active_hotel]
     
 #----------------------------------------------------------------------------  
 
+class FeatureValueInline(admin.TabularInline):
+    model=FeatureValue  
+    extra=3 
+@admin.register(Feature)
+class FeatureAdmin(admin.ModelAdmin):
+    list_display=("feature_name","display_feature_values")
+    list_filter=("feature_name",)
+    search_fields=("feature_name",)
+    ordering=("feature_name",) 
+    inlines=[FeatureValueInline,]
+    
+    def display_group(self,obj):
+        return ",".join([group.group_title for group in obj.product_group.all()]) 
+    
+    
+    def display_feature_values(self,obj):
+        return " , ".join([feature_value.value_title for feature_value in obj.feature_values.all()])
+    
+    display_feature_values.short_description = "مقادیر ویژگی‌ها"
+    display_group.short_description = "گروه‌ها"
 
-
-
+#----------------------------------------------------------------------------  
 
