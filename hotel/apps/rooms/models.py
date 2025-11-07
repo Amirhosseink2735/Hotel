@@ -20,6 +20,13 @@ class City(models.Model):
             
         return c
     
+    #-----------------------------
+    
+    def get_absolute_url(self):
+        return reverse("rooms:hotels_in_city", kwargs={"slug": self.slug})
+    
+    #-----------------------------
+        
     def __str__(self):
         return self.city_name
     
@@ -81,7 +88,7 @@ class Hotel(models.Model):
     address=models.TextField(verbose_name="ادرس هتل :")
     city=models.ForeignKey(City,on_delete=models.CASCADE,verbose_name="شهر هتل",related_name="city_of_hotel")
     hotel_group=models.ForeignKey(Hotel_Group,on_delete=models.CASCADE,verbose_name="گروه هتل ",related_name="group_of_hotel")
-    count_of_livingrooms=models.PositiveIntegerField(verbose_name="تعداد پذیرایی",default=1)
+    count_of_livingrooms=models.PositiveIntegerField(verbose_name="تعدادلابی ",default=1)
     file_upload=FileUpload("img","hotel")
     image_name=models.ImageField(verbose_name="تصویر اصلی هتل ",upload_to=file_upload.upload_to)
     is_active=models.BooleanField(verbose_name="وضعیت فعال /غیر فعال",default=True)
@@ -104,18 +111,13 @@ class Hotel(models.Model):
     def get_absolute_url(self):
         return reverse("rooms:hotel_details", kwargs={"slug": self.slug})
     
-    
-    
-    
-    
-    
+     
 #------------------------------------------------------------------------------
 class HotelRoom(models.Model):
     hotel = models.ForeignKey(Hotel, on_delete=models.CASCADE, related_name="hotel_rooms")
     room_type = models.ForeignKey(Room, on_delete=models.CASCADE, related_name="room_hotels")
     count = models.PositiveIntegerField(verbose_name="تعداد این اتاق در هتل")
     price = models.PositiveIntegerField(verbose_name="قیمت هر شب برای این نوع اتاق")
-
 
     
     class Meta:
@@ -124,18 +126,13 @@ class HotelRoom(models.Model):
 #------------------------------------------------------------------------------
 
 class RoomGallery(models.Model):
-    room=models.ForeignKey(Hotel,on_delete=models.CASCADE,verbose_name='اتاق',related_name="room_gallery",null=True,blank=True)
-    
-    file_upload=FileUpload("img","hotel")
-    image_name=models.ImageField(verbose_name="گالری هتل ",upload_to=file_upload.upload_to)
+    hotel_room = models.ForeignKey(HotelRoom,on_delete=models.CASCADE,verbose_name='اتاق این هتل',related_name="gallery",null=True,blank=True)
+    file_upload=FileUpload("img","hotelroom")
+    image_name=models.ImageField(verbose_name="تصویر اتاق",upload_to=file_upload.upload_to)
 
- 
-
-    
     class Meta:
-        verbose_name="گالری اتاق "
-        verbose_name_plural="گالری ها اتاق"
-        
+        verbose_name="گالری اتاق"
+        verbose_name_plural="گالری اتاق‌ها"
 
 #---------------------------------------------------------------------------------
 

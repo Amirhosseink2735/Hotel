@@ -23,12 +23,22 @@ class Hotel_Group_Admin(admin.ModelAdmin):
     list_filter=("group_title",)
     
 #----------------------------------------------------------------------------
+class RoomGalleryInline(admin.TabularInline):
+    model = RoomGallery
+    extra = 3
+
+@admin.register(HotelRoom)
+class HotelRoomAdmin(admin.ModelAdmin):
+    list_display = ("hotel", "room_type", "count", "price")
+    inlines = [RoomGalleryInline]
+
+#----------------------------------------------------------------------------
+
+
 class Hotel_room_inline(admin.TabularInline):
     model=HotelRoom
 
-class Room_gallery_inline(admin.TabularInline):
-    model=RoomGallery
-    extra=3
+
 
 class HotelFeatureAdmin(admin.TabularInline):
     model=HotelFeature   
@@ -50,7 +60,7 @@ class HotelAdmin(admin.ModelAdmin):
     list_display=("hotel_name","is_active","hotel_group","count_of_livingrooms","city")
     list_filter=("is_active","hotel_group")
     list_editable=("is_active",)
-    inlines=[Hotel_room_inline,Room_gallery_inline,HotelFeatureAdmin]
+    inlines=[Hotel_room_inline,HotelFeatureAdmin]
     actions=[active_hotel,de_active_hotel]
     
 #----------------------------------------------------------------------------  

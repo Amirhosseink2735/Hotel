@@ -1,7 +1,7 @@
 {% extends "main_template.html" %}
 
 
-
+{% load humanize %}
 
 {% block title %}
 اتاق های هتل 
@@ -33,47 +33,7 @@
 
                 <div class="col-lg-4 col-xl-3 mb-4">
                     <div class="booking-sidebar">
-                        <div class="booking-item">
-                            <h4 class="booking-title">امکانات</h4>
-                            <div class="facility">
-                                <div class="form-check">
-                                    <input class="form-check-input" name="facility" type="checkbox" value="1" id="facility1">
-                                    <label class="form-check-label" for="facility1">
-                                        زنگ بیداری <span>(20)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="facility" type="checkbox" value="2" id="facility2">
-                                    <label class="form-check-label" for="facility2">
-                                        تهویه مطبوع <span>(15)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="facility" type="checkbox" value="3" id="facility3">
-                                    <label class="form-check-label" for="facility3">
-                                        وای فای رایگان <span>(18)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="facility" type="checkbox" value="4" id="facility4">
-                                    <label class="form-check-label" for="facility4">
-                                        سشوار <span>(35)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="facility" type="checkbox" value="5" id="facility5">
-                                    <label class="form-check-label" for="facility5">
-                                        وان حمام <span>(12)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="facility" type="checkbox" value="6" id="facility6">
-                                    <label class="form-check-label" for="facility6">
-                                        انبار چمدان <span>(18)</span>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
+
                         <div class="booking-item">
                             <h4 class="booking-title">قیمت اتاق</h4>
                             <div class="room-price">
@@ -121,42 +81,14 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="booking-item">
-                            <h4 class="booking-title">امتیاز بررسی</h4>
-                            <div class="review-score">
-                                <div class="form-check">
-                                    <input class="form-check-input" name="review-score" type="checkbox" value="1" id="review-score1">
-                                    <label class="form-check-label" for="review-score1">
-                                        عالی <span>(20)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="review-score" type="checkbox" value="2" id="review-score2">
-                                    <label class="form-check-label" for="review-score2">
-                                        بسیار خوب <span>(15)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="review-score" type="checkbox" value="3" id="review-score3">
-                                    <label class="form-check-label" for="review-score3">
-                                        متوسط <span>(18)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="review-score" type="checkbox" value="4" id="review-score4">
-                                    <label class="form-check-label" for="review-score4">
-                                        ماشین لباس شویی <span>(18)</span>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
+                  
                     </div>
                 </div>
 
                 <div class="col-lg-8 col-xl-9">
                     <div class="col-md-12">
                         <div class="booking-sort">
-                            <h5>2,000 نتیجه پیداشد</h5>
+                            <h5>{{count}} نتیجه پیداشد</h5>
                             <div class="booking-sort-list-grid">
                                 <a class="booking-sort-grid" href="hotel-room-grid.html"><i class="far fa-grid-2"></i></a>
                                 <a class="booking-sort-list active" href="hotel-room-list.html"><i class="far fa-list-ul"></i></a>
@@ -172,23 +104,20 @@
                         </div>
                     </div>
                     <div class="row">
+
+                        {% for room in rooms  %}
                         <div class="col-md-12">
                             <div class="room-item">
                                 <div class="room-img">
-                                    <img src="{{media_url}}img/hotel/room/04.jpg" alt>
+                                    
+                                    <img src="{{media_url}}{{room.room_type.image_name}}" alt>
                                 </div>
                                 <div class="room-content">
-                                    <h4 class="room-title"><a href="#">اتاق نمای دریاچه ممتاز</a></h4>
-                                    <ul class="room-info-list">
-                                        <li><i class="far fa-wifi"></i>وای فای رایگان</li>
-                                        <li><i class="far fa-bed"></i>2 تخت های یک نفره</li>
-                                        <li><i class="far fa-ruler-triangle"></i>15 m²</li>
-                                        <li><i class="far fa-bath"></i>دوش و وان حمام</li>
-                                        <li><i class="far fa-box-tissue"></i>لوازم بهداشتی رایگان</li>
-                                    </ul>
+                                    <h4 class="room-title"><a href="#">{{room.room_type.rooms_type}}</a></h4>
+
                                     <div class="room-bottom">
                                         <div class="room-price">
-                                            <span class="hotel-price-amount"> 300 <span class="hotel-price-type">تومان/هر شب</span></span>
+                                            <span class="hotel-price-amount"> {{room.price|intcomma}} <span class="hotel-price-type">تومان/هر شب</span></span>
                                         </div>
                                         <div class="room-text-btn">
                                             <a href="#">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>
@@ -197,132 +126,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-12">
-                            <div class="room-item">
-                                <div class="room-img">
-                                    <span class="badge badge-discount">ذخیره 25%</span>
-                                    <img src="{{media_url}}img/hotel/room/05.jpg" alt>
-                                </div>
-                                <div class="room-content">
-                                    <h4 class="room-title"><a href="#">تخت دولوکس کینگ خصوصی</a></h4>
-                                    <ul class="room-info-list">
-                                        <li><i class="far fa-wifi"></i>وای فای رایگان</li>
-                                        <li><i class="far fa-bed"></i>2 تخت های یک نفره</li>
-                                        <li><i class="far fa-ruler-triangle"></i>15 m²</li>
-                                        <li><i class="far fa-bath"></i>دوش و وان حمام</li>
-                                        <li><i class="far fa-box-tissue"></i>لوازم بهداشتی رایگان</li>
-                                    </ul>
-                                    <div class="room-bottom">
-                                        <div class="room-price">
-                                            <span class="hotel-price-amount"> 300 <span class="hotel-price-type">تومان/هر شب</span></span>
-                                        </div>
-                                        <div class="room-text-btn">
-                                            <a href="#">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="room-item">
-                                <div class="room-img">
-                                    <img src="{{media_url}}img/hotel/room/06.jpg" alt>
-                                </div>
-                                <div class="room-content">
-                                    <h4 class="room-title"><a href="#">اتاق ملکه راک سلطنتی</a></h4>
-                                    <ul class="room-info-list">
-                                        <li><i class="far fa-wifi"></i>وای فای رایگان</li>
-                                        <li><i class="far fa-bed"></i>2 تخت های یک نفره</li>
-                                        <li><i class="far fa-ruler-triangle"></i>15 m²</li>
-                                        <li><i class="far fa-bath"></i>دوش و وان حمام</li>
-                                        <li><i class="far fa-box-tissue"></i>لوازم بهداشتی رایگان</li>
-                                    </ul>
-                                    <div class="room-bottom">
-                                        <div class="room-price">
-                                            <span class="hotel-price-amount"> 300 <span class="hotel-price-type">تومان/هر شب</span></span>
-                                        </div>
-                                        <div class="room-text-btn">
-                                            <a href="#">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="room-item">
-                                <div class="room-img">
-                                    <img src="{{media_url}}img/hotel/room/07.jpg" alt>
-                                </div>
-                                <div class="room-content">
-                                    <h4 class="room-title"><a href="#">اتاق سوپریور دو نفره</a></h4>
-                                    <ul class="room-info-list">
-                                        <li><i class="far fa-wifi"></i>وای فای رایگان</li>
-                                        <li><i class="far fa-bed"></i>2 تخت های یک نفره</li>
-                                        <li><i class="far fa-ruler-triangle"></i>15 m²</li>
-                                        <li><i class="far fa-bath"></i>دوش و وان حمام</li>
-                                        <li><i class="far fa-box-tissue"></i>لوازم بهداشتی رایگان</li>
-                                    </ul>
-                                    <div class="room-bottom">
-                                        <div class="room-price">
-                                            <span class="hotel-price-amount"> 300 <span class="hotel-price-type">تومان/هر شب</span></span>
-                                        </div>
-                                        <div class="room-text-btn">
-                                            <a href="#">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="room-item">
-                                <div class="room-img">
-                                    <img src="{{media_url}}img/hotel/room/04.jpg" alt>
-                                </div>
-                                <div class="room-content">
-                                    <h4 class="room-title"><a href="#">اتاق سوپریور دو نفره</a></h4>
-                                    <ul class="room-info-list">
-                                        <li><i class="far fa-wifi"></i>وای فای رایگان</li>
-                                        <li><i class="far fa-bed"></i>2 تخت های یک نفره</li>
-                                        <li><i class="far fa-ruler-triangle"></i>15 m²</li>
-                                        <li><i class="far fa-bath"></i>دوش و وان حمام</li>
-                                        <li><i class="far fa-box-tissue"></i>لوازم بهداشتی رایگان</li>
-                                    </ul>
-                                    <div class="room-bottom">
-                                        <div class="room-price">
-                                            <span class="hotel-price-amount"> 300 <span class="hotel-price-type">تومان/هر شب</span></span>
-                                        </div>
-                                        <div class="room-text-btn">
-                                            <a href="#">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="room-item">
-                                <div class="room-img">
-                                    <img src="{{media_url}}img/hotel/room/05.jpg" alt>
-                                </div>
-                                <div class="room-content">
-                                    <h4 class="room-title"><a href="#">اتاق سوپریور دو نفره</a></h4>
-                                    <ul class="room-info-list">
-                                        <li><i class="far fa-wifi"></i>وای فای رایگان</li>
-                                        <li><i class="far fa-bed"></i>2 تخت های یک نفره</li>
-                                        <li><i class="far fa-ruler-triangle"></i>15 m²</li>
-                                        <li><i class="far fa-bath"></i>دوش و وان حمام</li>
-                                        <li><i class="far fa-box-tissue"></i>لوازم بهداشتی رایگان</li>
-                                    </ul>
-                                    <div class="room-bottom">
-                                        <div class="room-price">
-                                            <span class="hotel-price-amount"> 300 <span class="hotel-price-type">تومان/هر شب</span></span>
-                                        </div>
-                                        <div class="room-text-btn">
-                                            <a href="#">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        {% endfor %}
 
                         <div class="pagination-area">
                             <div aria-label="Page navigation example">
