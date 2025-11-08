@@ -1,7 +1,7 @@
 from django.shortcuts import render,get_object_or_404
 from django.db.models import Q
 from django.views import View
-from .models import Hotel,Hotel_Group,HotelRoom,Room,City
+from .models import Hotel,Hotel_Group,HotelRoom,Room,City,Khdamat
 
 
 
@@ -83,15 +83,17 @@ class Hotels_in_City(View):
 class Show_Room(View):
     def get(self,request,slug):
         room=get_object_or_404(HotelRoom,slug=slug)
+        gallerys=room.gallery.all()
         
         context={
             "room":room,
+            "gallerys":gallerys,
         }
         
         return render(request,"rooms/show_single_room.html",context)
 
 
-
+#-------------------------------------------------------------
 
 
 

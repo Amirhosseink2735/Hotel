@@ -30,9 +30,9 @@
                     <div class="col-lg-8">
                         <div class="listing-content">
                             <div class="listing-slider owl-carousel owl-theme" dir="ltr">
-                                <img src="{{media_url}}img/hotel/room/single-1.jpg" alt>
-                                <img src="{{media_url}}img/hotel/room/single-2.jpg" alt>
-                                <img src="{{media_url}}img/hotel/room/single-3.jpg" alt>
+                                {% for img in gallerys  %}
+                                <img src="{{media_url}}{{img.image_name}}" alt>
+                                {% endfor %}
                             </div>
                             <div class="listing-header">
                                 <div class="listing-header-info">
