@@ -120,6 +120,12 @@ class HotelRoom(models.Model):
     room_type = models.ForeignKey(Room, on_delete=models.CASCADE, related_name="room_hotels")
     count = models.PositiveIntegerField(verbose_name="تعداد این اتاق در هتل")
     price = models.PositiveIntegerField(verbose_name="قیمت هر شب برای این نوع اتاق")
+    slug=models.SlugField(max_length=200,null=True)
+    descriptions=models.TextField(verbose_name="توضیحات اتاق ",null=True,blank=True)
+    
+    def get_absolute_url(self):
+        return reverse("rooms:show_room", kwargs={"slug": self.slug})
+    
 
     
     class Meta:
@@ -165,3 +171,20 @@ class HotelFeature(models.Model):
         verbose_name_plural="ویزگی های هتل ها "
         
 #---------------------------------------------------------------------------------        
+class Khdamat(models.Model):
+    title=models.CharField(verbose_name="نام خدمات",null=True,blank=True,max_length=90)
+    hotel=models.ForeignKey(Hotel,verbose_name="هتل دارای خدمات ",on_delete=models.CASCADE,related_name="k_hotel")
+    
+    
+    
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        verbose_name="خدمات هتل "
+        verbose_name_plural="خدماتهای هتل ها "
+        
+        
+
+
+

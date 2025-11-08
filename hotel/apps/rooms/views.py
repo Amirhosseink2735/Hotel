@@ -81,9 +81,14 @@ class Hotels_in_City(View):
 
 #برای نمایش اتاق تکی
 class Show_Room(View):
-    def get(self,request):
+    def get(self,request,slug):
+        room=get_object_or_404(HotelRoom,slug=slug)
         
-        return render(request,"rooms/show_single_room.html")
+        context={
+            "room":room,
+        }
+        
+        return render(request,"rooms/show_single_room.html",context)
 
 
 

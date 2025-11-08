@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import City,Room,Hotel_Group,Hotel,HotelRoom,RoomGallery,FeatureValue,Feature,HotelFeature
+from .models import City,Room,Hotel_Group,Hotel,HotelRoom,RoomGallery,FeatureValue,Feature,HotelFeature,Khdamat
 
 
 #-------------------------------------------------------------------------
@@ -42,6 +42,9 @@ class Hotel_room_inline(admin.TabularInline):
 
 class HotelFeatureAdmin(admin.TabularInline):
     model=HotelFeature   
+    
+class KadamatAdmin(admin.TabularInline):
+    model=Khdamat
 
 
 def active_hotel(modeladmin,request,queryset):
@@ -60,7 +63,7 @@ class HotelAdmin(admin.ModelAdmin):
     list_display=("hotel_name","is_active","hotel_group","count_of_livingrooms","city")
     list_filter=("is_active","hotel_group")
     list_editable=("is_active",)
-    inlines=[Hotel_room_inline,HotelFeatureAdmin]
+    inlines=[Hotel_room_inline,HotelFeatureAdmin,KadamatAdmin]
     actions=[active_hotel,de_active_hotel]
     
 #----------------------------------------------------------------------------  

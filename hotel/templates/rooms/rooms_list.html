@@ -113,14 +113,14 @@
                                     <img src="{{media_url}}{{room.room_type.image_name}}" alt>
                                 </div>
                                 <div class="room-content">
-                                    <h4 class="room-title"><a href="#">{{room.room_type.rooms_type}}</a></h4>
+                                    <h4 class="room-title"><a href="{{room.get_absolute_url}}">{{room.room_type.rooms_type}}</a></h4>
 
                                     <div class="room-bottom">
                                         <div class="room-price">
                                             <span class="hotel-price-amount"> {{room.price|intcomma}} <span class="hotel-price-type">تومان/هر شب</span></span>
                                         </div>
                                         <div class="room-text-btn">
-                                            <a href="#">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>
+                                            <a href="{{room.get_absolute_url}}">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>
                                         </div>
                                     </div>
                                 </div>
