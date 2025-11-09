@@ -84,17 +84,21 @@ class Show_Room(View):
     def get(self,request,slug):
         room=get_object_or_404(HotelRoom,slug=slug)
         gallerys=room.gallery.all()
+        hotel_id=room.hotel.id
+        hotel=Hotel.objects.get(Q(id=hotel_id))
+        khadamats=Khdamat.objects.filter(Q(hotel=hotel))
+        
         
         context={
             "room":room,
             "gallerys":gallerys,
+            "khadamats":khadamats,
         }
         
         return render(request,"rooms/show_single_room.html",context)
 
 
 #-------------------------------------------------------------
-
 
 
 

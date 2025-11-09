@@ -51,56 +51,14 @@
                                 <h4 class="mb-3">خدمات</h4>
                                 <div class="listing-amenity">
                                     <div class="row">
+                                        {% for khadmat in khadamats %}
                                         <div class="col-lg-4">
                                             <div class="listing-amenity-item">
-                                                <h6><i class="far fa-check"></i> زنگ بیداری</h6>
+                                                <h6><i class="far fa-check"></i> {{khadmat.title}}</h6>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-check"></i> دارای فضای پارکینگ</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-check"></i> خشکشویی</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-check"></i> مرکز تناسب اندام</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-check"></i> کرایه ماشین</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-check"></i> تماشا</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-check"></i> ماساژ</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-check"></i> سبد میوه</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-check"></i> اتاق های کنفرانس</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-check"></i> کرایه دوچرخه</h6>
-                                            </div>
-                                        </div>
+                                        {% endfor %}
+
                                     </div>
                                 </div>
                             </div>

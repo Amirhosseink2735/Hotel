@@ -115,6 +115,22 @@ class Hotel(models.Model):
     
      
 #------------------------------------------------------------------------------
+#امکانات رفاهی 
+class Amenity(models.Model):
+    title=models.CharField(verbose_name="امکانات رفاهی ",max_length=300,null=True,blank=True)
+    is_active=models.BooleanField(verbose_name="وضعیت فعال /غیر فعال",default=True)
+    
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        verbose_name="امکان رفاهی "
+        verbose_name_plural="امکانات رفاهی "
+        
+        
+#------------------------------------------------------------------------------
+
+
 class HotelRoom(models.Model):
     hotel = models.ForeignKey(Hotel, on_delete=models.CASCADE, related_name="hotel_rooms")
     room_type = models.ForeignKey(Room, on_delete=models.CASCADE, related_name="room_hotels")
@@ -122,6 +138,7 @@ class HotelRoom(models.Model):
     price = models.PositiveIntegerField(verbose_name="قیمت هر شب برای این نوع اتاق")
     slug=models.SlugField(max_length=200,null=True)
     descriptions=models.TextField(verbose_name="توضیحات اتاق ",null=True,blank=True)
+    amenities = models.ManyToManyField(Amenity, through="RoomAmenity")
     
     def get_absolute_url(self):
         return reverse("rooms:show_room", kwargs={"slug": self.slug})
@@ -188,4 +205,14 @@ class Khdamat(models.Model):
         
 #---------------------------------------------------------------------------------   
 
+
+
+class RoomAmenity(models.Model):
+    room = models.ForeignKey(HotelRoom, on_delete=models.CASCADE)
+    amenity = models.ForeignKey(Amenity, on_delete=models.CASCADE)
+
+
+ 
+ 
+#---------------------------------------------------------------------------------   
 
