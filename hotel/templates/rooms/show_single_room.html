@@ -66,73 +66,14 @@
                                 <h4 class="mb-3">امکانات رفاهی</h4>
                                 <div class="listing-amenity">
                                     <div class="row">
+                                        {% for amenity in amenitys  %}
                                         <div class="col-lg-4">
                                             <div class="listing-amenity-item">
-                                                <h6><i class="far fa-loveseat"></i> مبل 2 نفره</h6>
+                                                <h6><i class="far fa-loveseat"></i> {{amenity.amenity.title}}</h6>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-tv"></i> تلویزیون</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-wifi"></i> وای فای رایگان</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-air-conditioner"></i> تهویه مطبوع</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-water-ladder"></i> استخر خصوصی</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-refrigerator"></i> یخچال</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-phone"></i>شماره گیری مستقیم تلفن</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-crosshairs"></i> سشوار</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-bath"></i> وان حمام</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-dollar-sign"></i> صندوق امانات</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-bed"></i> سرویس اتاق</h6>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4">
-                                            <div class="listing-amenity-item">
-                                                <h6><i class="far fa-egg-fried"></i> صبحانه</h6>
-                                            </div>
-                                        </div>
+                                        {% endfor %}
                                     </div>
-                                </div>
-                            </div>
-                            <div class="listing-item">
-                                <h4 class="mb-4">موقعیت مکانی</h4>
-                                <div class="contact-map">
-                                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d96708.34194156103!2d-74.03927096447748!3d40.759040329405195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x4a01c8df6fb3cb8!2sSolomon%20R.%20Guggenheim%20Museum!5e0!3m2!1sen!2sbd!4v1619410634508!5m2!1sen!2s" style="border:0;" allowfullscreen loading="lazy"></iframe>
                                 </div>
                             </div>
                             <div class="listing-item faq-area">

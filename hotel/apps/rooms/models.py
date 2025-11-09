@@ -208,8 +208,8 @@ class Khdamat(models.Model):
 
 
 class RoomAmenity(models.Model):
-    room = models.ForeignKey(HotelRoom, on_delete=models.CASCADE)
-    amenity = models.ForeignKey(Amenity, on_delete=models.CASCADE)
+    room = models.ForeignKey(HotelRoom, on_delete=models.CASCADE,related_name="a_room")
+    amenity = models.ForeignKey(Amenity, on_delete=models.CASCADE,related_name="a_a")
 
 
  

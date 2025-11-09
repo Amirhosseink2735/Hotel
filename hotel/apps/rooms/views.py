@@ -1,7 +1,7 @@
 from django.shortcuts import render,get_object_or_404
 from django.db.models import Q
 from django.views import View
-from .models import Hotel,Hotel_Group,HotelRoom,Room,City,Khdamat
+from .models import Hotel,Hotel_Group,HotelRoom,Room,City,Khdamat,RoomAmenity
 
 
 
@@ -87,12 +87,14 @@ class Show_Room(View):
         hotel_id=room.hotel.id
         hotel=Hotel.objects.get(Q(id=hotel_id))
         khadamats=Khdamat.objects.filter(Q(hotel=hotel))
-        
+        amenitys=room.a_room.all()
+
         
         context={
             "room":room,
             "gallerys":gallerys,
             "khadamats":khadamats,
+            "amenitys":amenitys,
         }
         
         return render(request,"rooms/show_single_room.html",context)
