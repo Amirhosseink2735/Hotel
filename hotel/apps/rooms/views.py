@@ -97,6 +97,7 @@ class Show_Room(View):
             "amenitys":amenitys,
         }
         
+        
         return render(request,"rooms/show_single_room.html",context)
 
 

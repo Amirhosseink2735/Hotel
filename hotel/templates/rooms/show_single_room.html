@@ -4,7 +4,7 @@
 {% block title %}
 نمایش اتاق 
 {% endblock title %}
-
+{% load humanize %}
 
 
 
@@ -126,7 +126,7 @@
                                 <div class="listing-price">
                                     <h4 class="listing-price-tag">کتاب پرفروش</h4>
                                     <div class="listing-price-amount">
-                                        از <span>45 تومان</span> <del>59 تومان</del>
+                                        از <span>45 تومان</span> <del>{{room.price|intcomma}} تومان</del>
                                     </div>
                                 </div>
                                 <div class="search-form">
