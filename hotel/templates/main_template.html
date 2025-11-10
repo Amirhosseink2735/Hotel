@@ -61,5 +61,26 @@
         <script src="{% static "assets/js/jquery.timepicker.min.js" %}"></script>
         <script src="{% static "assets/js/wow.min.js" %}"></script>
         <script src="{% static "assets/js/main.js" %}"></script>
+        
+<script>
+$(function() {
+    let minPrice = {{ min_price|default:0 }};
+    let maxPrice = {{ max_price|default:10000 }};
+
+    $("#price-range1").slider({
+        range: true,
+        min: minPrice,
+        max: maxPrice,
+        values: [minPrice, maxPrice],
+        slide: function(event, ui) {
+            $("#priceRange1").val(ui.values[0] + " - " + ui.values[1] + " تومان");
+        }
+    });
+
+    // مقدار اولیه در input
+    $("#priceRange1").val(minPrice + " - " + maxPrice + " تومان");
+});
+</script>
+
     </body>
 </html>

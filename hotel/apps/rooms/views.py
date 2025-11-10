@@ -41,21 +41,48 @@ class Show_hotel_with_type_of_room(View):
         }    
         
         return render(request,"rooms/show_hotels.html",context)
-        
+ 
 
 #-------------------------------------------------------------
 #برای جزعیات هتل 
+#کار فیلتر هم انجام میدهد 
+import re 
 class Hotel_Details(View):
     def get(self,request,slug):
         hotel=get_object_or_404(Hotel,slug=slug)
         rooms=hotel.hotel_rooms.all()
         count=hotel.hotel_rooms.all().count()
 
+        l1=[]
+        for item in rooms:
+            l1.append(item.price)
+            
+        min_price=min(l1)
+        max_price=max(l1)
+        price_str=request.GET.get("price") 
+
+
+        numbers = re.findall(r'\d+', price_str)
+
+
+        min_price1 = int(numbers[0])
+        max_price1 = int(numbers[1])
+
+        list_type_id=request.GET.getlist("room-type")
+        list_type_id = [int(x) for x in list_type_id if x.isdigit()]
+        
+        if list_type_id:
+            rooms=rooms.filter(room_type__id__in=list_type_id)
+            
+        if max_price1 and min_price1:
+            rooms=rooms.filter(Q(price__gte=min_price1) & Q(price__lte=max_price1))
 
         context={
             "hotel":hotel,
             "rooms":rooms,
             "count":count,   
+            "min_price":min_price,
+            "max_price":max_price,
         }
         
         return render(request,"rooms/rooms_list.html",context)
@@ -111,10 +138,14 @@ def get_rooms_type(request,slug):
     
     context={
         "room_types":room_types,
-        
+
     }
     
     return render(request,"rooms/get_rooms_type.html",context)
 
 
 #-------------------------------------------------------------
+
+
+
+

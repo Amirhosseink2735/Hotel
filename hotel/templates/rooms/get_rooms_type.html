@@ -3,7 +3,7 @@
                             <div class="room-type">
                                 {% for type in room_types  %}
                                 <div class="form-check">
-                                    <input class="form-check-input" name="room-type" type="checkbox" value="1" id="room-type1">
+                                    <input class="form-check-input" name="room-type" type="checkbox" value="{{type.room_type.id}}" id="room-type1">
                                     <label class="form-check-label" for="room-type1">
                                         {{type.room_type.rooms_type}} 
                                     </label>

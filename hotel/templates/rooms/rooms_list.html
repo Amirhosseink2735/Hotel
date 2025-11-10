@@ -30,24 +30,26 @@
     <div class="room-list py-120">
         <div class="container">
             <div class="row">
-
+                
+                    
                 <div class="col-lg-4 col-xl-3 mb-4">
                     <div class="booking-sidebar">
-
+                    <form action="">
                         <div class="booking-item">
                             <h4 class="booking-title">قیمت اتاق</h4>
                             <div class="room-price">
                                 <div class="price-range-slider">
                                     <div class="price-range-info">
                                         <label for="priceRange1">قیمت:</label>
-                                        <input type="text" class="priceRange" id="priceRange1" readonly>
+                                        <input type="text" name="price" class="priceRange" id="priceRange1" readonly>
                                     </div>
                                     <div id="price-range1" class="price-range slider"></div>
                                 </div>
                             </div>
                         </div>
                         {% render_partial "rooms:get_rooms_type" slug=hotel.slug %}
-                  
+                        <button type="submit" style="background-color:#7167FF; width:110px; border-radius:50px; color:white;">فیلتر</button>
+                    </form>
                     </div>
                 </div>
 
@@ -128,9 +130,6 @@
 
 
 {% endblock content %}
-
-
-
 
 
 
