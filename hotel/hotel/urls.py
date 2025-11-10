@@ -9,5 +9,6 @@ urlpatterns = [
     path("",include("apps.main.urls",namespace="main")),
     path("accounts/",include("apps.accounts.urls",namespace="accounts")),
     path("rooms/",include("apps.rooms.urls",namespace="rooms")),
+    path("book/",include("apps.booking.urls",namespace="book")),
     
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

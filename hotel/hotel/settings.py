@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "apps.main.apps.MainConfig",
     "apps.accounts.apps.AccountsConfig",
     "apps.rooms.apps.RoomsConfig",
+    "apps.booking.apps.BookingConfig",
 ]
 
 MIDDLEWARE = [
