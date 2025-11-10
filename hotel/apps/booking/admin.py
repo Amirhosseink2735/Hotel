@@ -16,6 +16,7 @@ class ReservationAdmin(admin.ModelAdmin):
     
     inlines=[ReservationItemInline,]
 #-------------------------------------------------------------------------
+@admin.register(ReservationItem)
 class ReservationItemAdmin(admin.ModelAdmin):
     list_display=("room","reservation","price","room_count","guest_count")
     list_filter=("room","price")

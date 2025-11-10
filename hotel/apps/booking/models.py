@@ -13,8 +13,8 @@ class Reservation(models.Model):
 )
     customer=models.ForeignKey(Customer,on_delete=models.CASCADE,verbose_name="کسی ک رزرو کرده است ",related_name="r_customer")
     hotel=models.ForeignKey(Hotel,verbose_name="هتل ",on_delete=models.CASCADE,related_name="r_hotel")
-    checkin_date=models.DateField(verbose_name="تاریخ شروع ")
-    checkout_date=models.DateField(verbose_name="تاریخ پایان ")
+    checkin_date=models.CharField(verbose_name="تاریخ شروع ",max_length=30)
+    checkout_date=models.CharField(verbose_name="تاریخ پایان ",max_length=30)
     register_date=models.DateField(default=timezone.now)
     status=models.CharField(max_length=20,choices=STATUS_CHOICES,default="pending",verbose_name="وضعیت رزرو")
     def __str__(self):
