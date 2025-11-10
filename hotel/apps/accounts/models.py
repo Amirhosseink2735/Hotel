@@ -80,6 +80,7 @@ class Customer(models.Model):
     address=models.TextField(null=True,blank=True)
     file_upload=FileUpload("images","customer")
     image_name=models.ImageField(upload_to=file_upload.upload_to,null=True,blank=True,verbose_name="تصویر پروفایل")
+    national_id = models.CharField(max_length=20, verbose_name="کد ملی / پاسپورت", null=True, blank=True)
     
     
     def __str__(self):
