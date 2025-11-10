@@ -9,7 +9,7 @@
 {% endblock title %}
 
 
-
+{% load render_partial %}
 
 
 {% block content %}
@@ -46,7 +46,7 @@
                                 </div>
                             </div>
                         </div>
-
+                        {% render_partial "rooms:get_rooms_type" slug=hotel.slug %}
                   
                     </div>
                 </div>

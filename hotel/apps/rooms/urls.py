@@ -11,6 +11,6 @@ urlpatterns = [
     path("hotel_details/<slug:slug>",vv.Hotel_Details.as_view(),name="hotel_details"),
     path("hotels_in_city/<slug:slug>",vv.Hotels_in_City.as_view(),name="hotels_in_city"),
     path("show_room/<slug:slug>",vv.Show_Room.as_view(),name="show_room"),
-    
-    
+    path("get_rooms_type/<slug:slug>",vv.get_rooms_type,name="get_rooms_type"),
+ 
 ]

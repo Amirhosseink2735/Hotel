@@ -1,5 +1,5 @@
 from django.shortcuts import render,get_object_or_404
-from django.db.models import Q
+from django.db.models import Q,Count
 from django.views import View
 from .models import Hotel,Hotel_Group,HotelRoom,Room,City,Khdamat,RoomAmenity
 
@@ -104,9 +104,17 @@ class Show_Room(View):
 #-------------------------------------------------------------
 
 #اوردن نوع اتاق ها جهت فیلتر کردن 
-def get_rooms_type(request):
+def get_rooms_type(request,slug):
+
+    hotel=get_object_or_404(Hotel,slug=slug)
+    room_types=hotel.hotel_rooms.all()
     
-    render(request,"rooms/get_rooms_type.html")
+    context={
+        "room_types":room_types,
+        
+    }
+    
+    return render(request,"rooms/get_rooms_type.html",context)
 
 
-
+#-------------------------------------------------------------
