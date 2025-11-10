@@ -103,5 +103,10 @@ class Show_Room(View):
 
 #-------------------------------------------------------------
 
+#اوردن نوع اتاق ها جهت فیلتر کردن 
+def get_rooms_type(request):
+    
+    render(request,"rooms/get_rooms_type.html")
+
 
 
