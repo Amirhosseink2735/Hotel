@@ -1,7 +1,7 @@
 from django.shortcuts import render,get_object_or_404
 from django.db.models import Q,Count
 from django.views import View
-from .models import Hotel,Hotel_Group,HotelRoom,Room,City,Khdamat,RoomAmenity
+from .models import Hotel,Hotel_Group,HotelRoom,Room,City,Khdamat,RoomAmenity,Amenity
 
 
 
@@ -145,6 +145,21 @@ def get_rooms_type(request,slug):
 
 
 #-------------------------------------------------------------
+#گرفتن امکانات هتل برای هتل 
+
+def get_amenity(request):
+    amenitys=Amenity.objects.filter(Q(is_active=True))[:7]    
+    return render(request,"rooms/amenity.html",{"amenitys":amenitys})
+
+
+#-------------------------------------------------------------
+#برای گرفتن ستاره های هتل برای فیلتر در صفحه هتل ها
+
+def get_hotels_stars(request):
+    
+    
+    return render(request,"rooms/stars.html")
+
 
 
 

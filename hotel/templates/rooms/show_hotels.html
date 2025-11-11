@@ -5,7 +5,7 @@
 
 {% endblock title %}
 
-
+{% load render_partial %}
 
 
 {% block content %}
@@ -174,71 +174,8 @@
 
                 <div class="col-lg-4 col-xl-3 mb-4">
                     <div class="booking-sidebar">
-                        <div class="booking-item">
-                            <h4 class="booking-title">امکانات</h4>
-                            <div class="facility">
-                                <div class="form-check">
-                                    <input class="form-check-input" name="facility" type="checkbox" value="1" id="facility1">
-                                    <label class="form-check-label" for="facility1">
-                                        پارکینگ <span>(20)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="facility" type="checkbox" value="2" id="facility2">
-                                    <label class="form-check-label" for="facility2">
-                                       رستوران <span>(15)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="facility" type="checkbox" value="3" id="facility3">
-                                    <label class="form-check-label" for="facility3">
-                                        حیوانات دوستانه <span>(18)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="facility" type="checkbox" value="4" id="facility4">
-                                    <label class="form-check-label" for="facility4">
-                                        تهویه مطبوع <span>(35)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="facility" type="checkbox" value="5" id="facility5">
-                                    <label class="form-check-label" for="facility5">
-                                        حمل و نقل فرودگاهی <span>(12)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="facility" type="checkbox" value="6" id="facility6">
-                                    <label class="form-check-label" for="facility6">
-                                        مرکز تناسب اندام <span>(18)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="facility" type="checkbox" value="7" id="facility7">
-                                    <label class="form-check-label" for="facility7">
-                                        اینترنت - وای فای <span>(29)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="facility" type="checkbox" value="8" id="facility8">
-                                    <label class="form-check-label" for="facility8">
-                                        تلویزیون تخت <span>(40)</span>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="booking-item">
-                            <h4 class="booking-title">قیمت هتل</h4>
-                            <div class="hotel-price">
-                                <div class="price-range-slider">
-                                    <div class="price-range-info">
-                                        <label for="priceRange1">قیمت:</label>
-                                        <input type="text" class="priceRange" id="priceRange1" readonly>
-                                    </div>
-                                    <div id="price-range1" class="price-range slider"></div>
-                                </div>
-                            </div>
-                        </div>
+                        {% render_partial "rooms:get_amenity" %}
+
                         <div class="booking-item">
                             <h4 class="booking-title">ستاره هتل</h4>
                             <div class="hotel-star">
@@ -274,64 +211,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="booking-item">
-                            <h4 class="booking-title">زبان ها</h4>
-                            <div class="language">
-                                <div class="form-check">
-                                    <input class="form-check-input" name="language" type="checkbox" value="1" id="language1">
-                                    <label class="form-check-label" for="language1">
-                                        انگلیسی <span>(20)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="language" type="checkbox" value="2" id="language2">
-                                    <label class="form-check-label" for="language2">
-                                        اسپانیایی <span>(15)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="language" type="checkbox" value="3" id="language3">
-                                    <label class="form-check-label" for="language3">
-                                        فرانسوی <span>(18)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="language" type="checkbox" value="4" id="language4">
-                                    <label class="form-check-label" for="language4">
-                                        ترکی <span>(25)</span>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="booking-item">
-                            <h4 class="booking-title">امتیاز بررسی</h4>
-                            <div class="review-score">
-                                <div class="form-check">
-                                    <input class="form-check-input" name="review-score" type="checkbox" value="1" id="review-score1">
-                                    <label class="form-check-label" for="review-score1">
-                                        عالی <span>(20)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="review-score" type="checkbox" value="2" id="review-score2">
-                                    <label class="form-check-label" for="review-score2">
-                                        بسیار خوب <span>(15)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="review-score" type="checkbox" value="3" id="review-score3">
-                                    <label class="form-check-label" for="review-score3">
-                                        متوسط <span>(18)</span>
-                                    </label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" name="review-score" type="checkbox" value="4" id="review-score4">
-                                    <label class="form-check-label" for="review-score4">
-                                        ماشین لباس شویی <span>(18)</span>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
+
+
                     </div>
                 </div>
 
