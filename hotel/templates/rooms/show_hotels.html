@@ -174,44 +174,46 @@
 
                 <div class="col-lg-4 col-xl-3 mb-4">
                     <div class="booking-sidebar">
-                        {% render_partial "rooms:get_amenity" %}
+                        <form action="">
+                        {% render_partial "rooms:get_khadmat" %}
 
                         <div class="booking-item">
                             <h4 class="booking-title">ستاره هتل</h4>
                             <div class="hotel-star">
                                 <div class="form-check">
-                                    <input class="form-check-input" name="hotel-star" type="checkbox" value="1" id="hotel-star1">
+                                    <input class="form-check-input" name="hotel-star" type="checkbox" value="5" id="hotel-star1">
                                     <label class="form-check-label" for="hotel-star1">
-                                        5 ستاره <span>(20)</span>
+                                        5 ستاره 
                                     </label>
                                 </div>
                                 <div class="form-check">
-                                    <input class="form-check-input" name="hotel-star" type="checkbox" value="2" id="hotel-star2">
+                                    <input class="form-check-input" name="hotel-star" type="checkbox" value="4" id="hotel-star2">
                                     <label class="form-check-label" for="hotel-star2">
-                                        4 ستاره <span>(15)</span>
+                                        4 ستاره 
                                     </label>
                                 </div>
                                 <div class="form-check">
                                     <input class="form-check-input" name="hotel-star" type="checkbox" value="3" id="hotel-star3">
                                     <label class="form-check-label" for="hotel-star3">
-                                        3 ستاره <span>(18)</span>
+                                        3 ستاره 
                                     </label>
                                 </div>
                                 <div class="form-check">
-                                    <input class="form-check-input" name="hotel-star" type="checkbox" value="4" id="hotel-star4">
+                                    <input class="form-check-input" name="hotel-star" type="checkbox" value="2" id="hotel-star4">
                                     <label class="form-check-label" for="hotel-star4">
-                                        2 ستاره <span>(25)</span>
+                                        2 ستاره 
                                     </label>
                                 </div>
                                 <div class="form-check">
-                                    <input class="form-check-input" name="hotel-star" type="checkbox" value="4" id="hotel-star4">
+                                    <input class="form-check-input" name="hotel-star" type="checkbox" value="1" id="hotel-star4">
                                     <label class="form-check-label" for="hotel-star4">
-                                        1 ستاره <span>(27)</span>
+                                        1 ستاره 
                                     </label>
                                 </div>
                             </div>
                         </div>
-
+                        <button type="submit" style="background-color: #7167FF; color:white; border-radius:30px; width:60px; border-color:#7167FF;">فیلتر</button>
+                        </form>
 
                     </div>
                 </div>

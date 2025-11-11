@@ -1,5 +1,5 @@
 from django.shortcuts import render,get_object_or_404
-from django.db.models import Q,Count
+from django.db.models import Q,Count,Min
 from django.views import View
 from .models import Hotel,Hotel_Group,HotelRoom,Room,City,Khdamat,RoomAmenity,Amenity
 
@@ -35,6 +35,15 @@ class Show_hotel_with_type_of_room(View):
         type1=get_object_or_404(Room,slug=slug)
         hotels=Hotel.objects.filter(hotel_rooms__room_type=type1).distinct()
         count=Hotel.objects.filter(hotel_rooms__room_type=type1).count()
+        
+        facility_list=request.GET.getlist("facility")
+        if facility_list:
+            hotels=hotels.filter(k_hotel__in=facility_list)
+        
+        stars_id=request.GET.getlist("hotel-star")   
+        if stars_id:
+            hotels=hotels.filter(star__in=stars_id)    
+        
         context={
             "hotels":hotels,
             "count":count,
@@ -95,8 +104,21 @@ class Hotel_Details(View):
 class Hotels_in_City(View):
     def get(self,request,slug):
         city=get_object_or_404(City,slug=slug)
-        hotels=city.city_of_hotel.all()
+        hotels=city.city_of_hotel.all().distinct()
         count=city.city_of_hotel.all().count()
+        
+        
+        facility_list=request.GET.getlist("facility")
+        if facility_list:
+            hotels=hotels.filter(k_hotel__in=facility_list)
+        
+        stars_id=request.GET.getlist("hotel-star")   
+        if stars_id:
+            hotels=hotels.filter(star__in=stars_id)    
+        
+        
+        
+        
         context={
             "hotels":hotels,
             "count":count,
@@ -147,19 +169,15 @@ def get_rooms_type(request,slug):
 #-------------------------------------------------------------
 #گرفتن امکانات هتل برای هتل 
 
-def get_amenity(request):
-    amenitys=Amenity.objects.filter(Q(is_active=True))[:7]    
-    return render(request,"rooms/amenity.html",{"amenitys":amenitys})
+def get_khadmat(request):
+    
+    khadmats = Khdamat.objects.values('title').annotate(id=Min('id'))
+    khadmats = Khdamat.objects.filter(id__in=[item['id'] for item in khadmats])[:5]
+    
+    return render(request,"rooms/khadmat.html",{"khadmats":khadmats})
 
 
 #-------------------------------------------------------------
-#برای گرفتن ستاره های هتل برای فیلتر در صفحه هتل ها
-
-def get_hotels_stars(request):
-    
-    
-    return render(request,"rooms/stars.html")
-
 
 
 

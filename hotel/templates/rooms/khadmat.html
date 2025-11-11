@@ -1,11 +1,11 @@
                         <div class="booking-item">
                             <h4 class="booking-title">امکانات</h4>
                             <div class="facility">
-                                {% for amenity in amenitys %}
+                                {% for khadmat in khadmats %}
                                 <div class="form-check">
-                                    <input class="form-check-input" name="facility" type="checkbox" value="1" id="facility1">
+                                    <input class="form-check-input" name="facility" type="checkbox" value="{{khadmat.id}}" id="facility1">
                                     <label class="form-check-label" for="facility1">
-                                        {{amenity.title}}
+                                        {{khadmat.title}}
                                     </label>
                                 </div>
                                 {% endfor %}
