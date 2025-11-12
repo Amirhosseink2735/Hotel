@@ -24,6 +24,8 @@
         <link rel="stylesheet" href="{% static "assets/css/jquery-ui.min.css" %}">
         <link rel="stylesheet" href="{% static "assets/css/jquery.timepicker.min.css" %}">
         <link rel="stylesheet" href="{% static "assets/css/style.css" %}">
+
+
     </head>
     <body>
         {% include "partials/messages.html" %}
@@ -81,6 +83,27 @@ $(function() {
     $("#priceRange1").val(minPrice + " - " + maxPrice + " تومان");
 });
 </script>
+
+
+
+    <script>
+function add_favorite_hotel(hotel_id) {
+            
+            $.ajax({
+            type:"GET",
+            url:"/fav/add_hotel/",
+            data:{
+              hotel_id:hotel_id,
+            },
+            success: function(res) {      
+              alert(res);
+            },
+    });
+    }
+    
+
+</script>
+
 
     </body>
 </html>

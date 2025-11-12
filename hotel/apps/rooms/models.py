@@ -2,6 +2,7 @@ from django.db import models
 from django.utils import timezone
 from utils import FileUpload
 from django.urls import reverse
+from middlewares.middlewares import RequestMiddleware  
 
 #---------------------------------------------------------------------------
 
@@ -113,6 +114,15 @@ class Hotel(models.Model):
     def get_absolute_url(self):
         return reverse("rooms:hotel_details", kwargs={"slug": self.slug})
     
+    
+    
+    def favorite_status(self):
+        request=RequestMiddleware(get_response=None)
+        request=request.thread_local.current_request    
+        user=request.user
+        status=self.fav_hotel.filter(favorite_user=user).exists()
+
+        return status
      
 #------------------------------------------------------------------------------
 #امکانات رفاهی 

@@ -14,7 +14,14 @@
                     <div class="hotel-img">
                         <span class="badge">ویژه</span>
                         <img src="{{media_url}}{{hotel.image_name}}" title="{{hotel.hotel_name}}" alt>
-                        <a href="{{hotel.get_absolute_url}}" class="add-wishlist"><i class="far fa-heart"></i></a>
+                        {% if hotel.favorite_status %}
+                        <button type="button" onclick="add_favorite_hotel({{hotel.id}})" class="add-wishlist"><i class="fas text-danger"></i></button>
+                        
+                        {% else %}
+                        <button type="button" onclick="add_favorite_hotel({{hotel.id}})" class="add-wishlist"><i class="far fa-heart"></i></button>
+                        
+                        {% endif %}
+                    
                     </div>
                     <div class="hotel-content" dir="rtl">
                         <h4 class="hotel-title"><a href="{{hotel.get_absolute_url}}">{{hotel.hotel_name}}</a></h4>

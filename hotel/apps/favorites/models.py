@@ -12,7 +12,7 @@ class Favorite(models.Model):
     register_date=models.DateTimeField(auto_now_add=True,verbose_name="تاریخ درج")
     
     def __str__(self):
-        return f"{self.product} - {self.favorite_user}"
+        return f"{self.hotel} - {self.favorite_user}"
 
     class Meta:
         verbose_name="علاقه"
