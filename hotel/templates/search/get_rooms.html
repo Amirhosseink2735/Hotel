@@ -1,0 +1,31 @@
+                                    <div class="col-lg-4">
+                                        <div class="form-group dropdown passenger-box">
+                                            <div class="passenger-class" role="menu" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <label>اتاق ها، مهمانان</label>
+                                                <div class="form-group-icon">
+                                                    <div class="passenger-total">
+                                                        <span class="passenger-total-room">2</span> اتاق,
+                                                        <span class="passenger-total-amount">2</span> میهمان
+                                                    </div>
+                                                    <i class="fal fa-user-plus"></i>
+                                                </div>
+                                                <p class="passenger-class-name">اتاق دو نفره</p>
+                                            </div>
+                                            <div class="dropdown-menu dropdown-menu-end">
+                                                <div class="dropdown-item">
+                                                    <h6 class="mb-3 mt-2">نوع اتاق</h6>
+                                                    <div class="passenger-class-info">
+                                                        {% for room in rooms %}
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="radio" value="{{room.room_type.id}}" name="room-type" id="room-type1">
+
+                                                            <label class="form-check-label" for="room-type1">
+                                                                {{room.room_type.rooms_type}}
+                                                            </label>
+                                                        </div>
+                                                        {% endfor %}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
