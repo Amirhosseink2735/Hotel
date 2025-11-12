@@ -10,5 +10,6 @@ urlpatterns = [
     path("accounts/",include("apps.accounts.urls",namespace="accounts")),
     path("rooms/",include("apps.rooms.urls",namespace="rooms")),
     path("book/",include("apps.booking.urls",namespace="book")),
+    path("fav/",include("apps.favorites.urls",namespace="fav")),
     
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
