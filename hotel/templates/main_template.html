@@ -104,6 +104,23 @@ function add_favorite_hotel(hotel_id) {
 
 </script>
 
+<script>
+function add_favorite_room(room_id) {
+            
+            $.ajax({
+            type:"GET",
+            url:"/fav/add_room/",
+            data:{
+              room_id:room_id,
+            },
+            success: function(res) {      
+              alert(res);
+            },
+    });
+    }
+    
+
+</script>
 
     </body>
 </html>

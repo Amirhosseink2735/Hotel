@@ -166,7 +166,16 @@
                                             </div>
                                             <div class="listing-side-btn">
                                                 <button type="submit" class="theme-btn"><span class="far fa-shopping-bag"></span>اکنون ثبت کن</button>
-                                                <a href="#" class="border-btn"><i class="far fa-heart"></i> افزودن به علاقه مندی ها</a>
+                                            {% if user.is_authenticated %}
+                                                {% if room.status_fav_room %}
+                                                <a href="#" onclick="add_favorite_room({{room.id}})" class="border-btn"><i class="fas text-danger"></i> به علاقه مندی ها اضافه شده است .</a>
+                                                {% else %}
+                                                <a href="#" onclick="add_favorite_room({{room.id}})" class="border-btn"><i class="far fa-heart"></i> افزودن به علاقه مندی ها</a>
+                                                {% endif %}
+                                            {% else %}
+                                                <a href="{% url "main:index" %}"  class="border-btn"><i class="far fa-heart"></i>ابتدا وارد شوید </a>
+                                            {% endif %}
+
                                             </div>
                                         </div>
                                     </form>

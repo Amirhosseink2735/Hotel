@@ -30,4 +30,24 @@ class add_favorite_hotel(LoginRequiredMixin,View):
     
 #-----------------------------------------------------------------------
 
+#برای اضافه کردن به اتاق های مورد علاقه 
+class Add_favorite_room(View):
+    def get(self,request):
+        room_id=request.GET.get("room_id")
+        hotel_room=get_object_or_404(HotelRoom,id=room_id)
+        user=request.user
+        status=Favorite.objects.filter(Q(favorite_user=user) & Q(hotel_room=hotel_room)).exists()
+        if status==False:
+            fav=Favorite.objects.create(
+                favorite_user=user,
+                hotel_room=hotel_room,                
+            )        
+            return HttpResponse("با موفقیت به لیست علاقه مندی ها اضافه شد .")
+        else:
+            Favorite.objects.get(
+                favorite_user=user,
+                hotel_room=hotel_room,
+            ).delete()
+            return HttpResponse("با موفقیت از لیست علاقه مندی ها حذف شد.")
 
+#-----------------------------------------------------------------------

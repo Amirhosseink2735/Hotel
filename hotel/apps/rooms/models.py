@@ -153,7 +153,13 @@ class HotelRoom(models.Model):
     def get_absolute_url(self):
         return reverse("rooms:show_room", kwargs={"slug": self.slug})
     
+    def status_fav_room(self):
+        request=RequestMiddleware(get_response=None)
+        request=request.thread_local.current_request    
+        user=request.user
+        status=self.fav_romm.filter(favorite_user=user).exists()
 
+        return status       
     
     class Meta:
         verbose_name="مشخصات اتاق هتل ها "

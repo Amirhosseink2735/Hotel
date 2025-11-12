@@ -239,7 +239,17 @@
                             <div class="hotel-item">
                                 <div class="hotel-img">
                                     <img src="{{media_url}}{{hotel.image_name}}" alt>
-                                    <a href="#" class="add-wishlist"><i class="far fa-heart"></i></a>
+                                {% if user.is_authenticated %}
+                                    {% if hotel.favorite_status %}
+                                    <button type="button" onclick="add_favorite_hotel({{hotel.id}})" class="add-wishlist"><i class="fas text-danger"></i></button>
+                                    
+                                    {% else %}
+                                    <button type="button" onclick="add_favorite_hotel({{hotel.id}})" class="add-wishlist"><i class="far fa-heart"></i></button>
+                                    
+                                    {% endif %}
+                                {% else %}
+                                    <a type="button" href="{% url "accounts:login" %}" class="add-wishlist"><i class="far fa-heart"></i></a>
+                                {% endif %}
                                 </div>
                                 <div class="hotel-content">
                                     <h4 class="hotel-title"><a href="{% url "rooms:hotel_details" slug=hotel.slug %}">{{hotel.hotel_name}}</a></h4>
