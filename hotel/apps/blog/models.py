@@ -56,4 +56,13 @@ class Blog(models.Model):
 #------------------------------------------------------------------------------
 
 
-
+class Blogallery(models.Model):
+    hotel_room = models.ForeignKey(Blog,on_delete=models.CASCADE,verbose_name='تصاویر مقاله',related_name="b_gallery",null=True,blank=True)
+    file_upload=FileUpload("img","blog")
+    image_name=models.ImageField(verbose_name="تصویر مقاله",upload_to=file_upload.upload_to)
+    
+    class Meta:
+        verbose_name="گالری مقاله"
+        verbose_name_plural="گالری های مقالات"
+        
+#------------------------------------------------------------------------------

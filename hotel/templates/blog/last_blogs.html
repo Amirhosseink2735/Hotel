@@ -24,9 +24,9 @@
                                 </ul>
                             </div>
                             <h4 class="blog-title">
-                                <a href="#">{{blog.blog_title}}</a>
+                                <a href="{% url "blog:blog_detail" slug=blog.slug %}">{{blog.blog_title}}</a>
                             </h4>
-                            <a class="theme-btn mt-3" href="#"> ادامه مطلب <i class="far fa-arrow-left"></i></a>
+                            <a class="theme-btn mt-3" href="{% url "blog:blog_detail" slug=blog.slug %}"> ادامه مطلب <i class="far fa-arrow-left"></i></a>
                         </div>
                     </div>
                 </div>

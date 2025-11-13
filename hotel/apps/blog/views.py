@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render,get_object_or_404
 from django.views import View
 from .models import BlogGroup,Blog
 from django.db.models import Q
@@ -13,7 +13,23 @@ def last_blogs(request):
 
 
 #----------------------------------------------------------------
+#برای جزعیات مقاله
+class Blog_Detail(View):
+    def get(self,request,slug):
+        blog=get_object_or_404(Blog,slug=slug)
+        gallerys=blog.b_gallery.all()[:2]
+        
+        context={
+            "blog":blog,
+            "gallerys":gallerys
+        }
+        
+        return render(request,"blog/blog_detail.html",context)
 
 
 
 
+
+
+
+#----------------------------------------------------------------
