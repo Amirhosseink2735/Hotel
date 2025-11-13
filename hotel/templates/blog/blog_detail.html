@@ -7,7 +7,7 @@
 جزعیات مقاله
 
 {% endblock title %}
-
+{% load render_partial %}
 
 
 
@@ -90,13 +90,7 @@
                     <aside class="sidebar">
 
 
-                        <div class="widget category">
-                            <h5 class="widget-title">دسته بندی</h5>
-                            <div class="category-list">
-                                <a href="#"><i class="far fa-arrow-left"></i>معاملات پرواز</a>
-
-                            </div>
-                        </div>
+                        {% render_partial "blog:get_blog_group" %}
 
                         <div class="widget social-share">
                             <h5 class="widget-title">ما را دنبال کنید</h5>

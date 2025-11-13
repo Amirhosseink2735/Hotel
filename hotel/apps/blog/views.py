@@ -27,9 +27,17 @@ class Blog_Detail(View):
         return render(request,"blog/blog_detail.html",context)
 
 
-
-
+#----------------------------------------------------------------
+#برای دسته بندی های در صفحه جزعیات مقاله 
+def get_blog_group(request):
+    groups=BlogGroup.objects.filter(Q(is_active=True)).order_by("-register_date")[:5]
+    print(groups)
+    return render(request,"blog/get_blog_group.html",{"groups":groups})
 
 
 
 #----------------------------------------------------------------
+
+
+
+
