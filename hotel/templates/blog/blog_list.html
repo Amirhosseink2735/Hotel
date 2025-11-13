@@ -13,7 +13,7 @@
         <div class="container">
             <h2 class="breadcrumb-title">وبلاگ ما</h2>
             <ul class="breadcrumb-menu">
-                <li><a href="index.html">صفحه اصلی</a></li>
+                <li><a href="{% url "main:index" %}">صفحه اصلی</a></li>
                 <li class="active">وبلاگ ما</li>
             </ul>
         </div>
@@ -30,120 +30,27 @@
                 </div>
             </div>
             <div class="row">
+                {% for blog in blogs %}
                 <div class="col-md-6 col-lg-4">
                     <div class="blog-item wow fadeInUp" data-wow-duration="1s" data-wow-delay=".25s">
                         <div class="blog-item-img">
-                            <img src="{{media_url}}img/blog/01.jpg" alt="Thumb">
+                            <img src="{{media_url}}{{blog.image_name}}" alt="{{blog.blog_title}}">
                         </div>
                         <div class="blog-item-info">
                             <div class="blog-item-meta">
                                 <ul>
-                                    <li><a href="#"><i class="far fa-user-circle"></i> نوشته آلیشیا دیویس</a></li>
-                                    <li><a href="#"><i class="far fa-calendar-alt"></i> 30 بهمن،1402 </a></li>
+                                    <li><a href="#"><i class="far fa-user-circle"></i>{{blog.author}}</a></li>
+                                    <li><a href="#"><i class="far fa-calendar-alt"></i>{{blog.published_date}}</a></li>
                                 </ul>
                             </div>
                             <h4 class="blog-title">
-                                <a href="#">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و ساده است.</a>
+                                <a href="{% url "blog:blog_detail" slug=blog.slug %}">{{blog.blog_title}}</a>
                             </h4>
-                            <a class="theme-btn mt-3" href="#"> ادامه مطلب <i class="far fa-arrow-left"></i></a>
+                            <a class="theme-btn mt-3" href="{% url "blog:blog_detail" slug=blog.slug %}"> ادامه مطلب <i class="far fa-arrow-left"></i></a>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="blog-item wow fadeInUp" data-wow-duration="1s" data-wow-delay=".50s">
-                        <div class="blog-item-img">
-                            <img src="{{media_url}}img/blog/02.jpg" alt="Thumb">
-                        </div>
-                        <div class="blog-item-info">
-                            <div class="blog-item-meta">
-                                <ul>
-                                    <li><a href="#"><i class="far fa-user-circle"></i> نوشته آلیشیا دیویس</a></li>
-                                    <li><a href="#"><i class="far fa-calendar-alt"></i> 30 بهمن،1402 </a></li>
-                                </ul>
-                            </div>
-                            <h4 class="blog-title">
-                                <a href="#">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و ساده است.</a>
-                            </h4>
-                            <a class="theme-btn mt-3" href="#"> ادامه مطلب <i class="far fa-arrow-left"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="blog-item wow fadeInUp" data-wow-duration="1s" data-wow-delay=".75s">
-                        <div class="blog-item-img">
-                            <img src="{{media_url}}img/blog/03.jpg" alt="Thumb">
-                        </div>
-                        <div class="blog-item-info">
-                            <div class="blog-item-meta">
-                                <ul>
-                                    <li><a href="#"><i class="far fa-user-circle"></i> نوشته آلیشیا دیویس</a></li>
-                                    <li><a href="#"><i class="far fa-calendar-alt"></i> 30 بهمن،1402 </a></li>
-                                </ul>
-                            </div>
-                            <h4 class="blog-title">
-                                <a href="#">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و ساده است.</a>
-                            </h4>
-                            <a class="theme-btn mt-3" href="#"> ادامه مطلب <i class="far fa-arrow-left"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="blog-item wow fadeInUp" data-wow-duration="1s" data-wow-delay=".25s">
-                        <div class="blog-item-img">
-                            <img src="{{media_url}}img/blog/01.jpg" alt="Thumb">
-                        </div>
-                        <div class="blog-item-info">
-                            <div class="blog-item-meta">
-                                <ul>
-                                    <li><a href="#"><i class="far fa-user-circle"></i> نوشته آلیشیا دیویس</a></li>
-                                    <li><a href="#"><i class="far fa-calendar-alt"></i> 30 بهمن،1402 </a></li>
-                                </ul>
-                            </div>
-                            <h4 class="blog-title">
-                                <a href="#">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و ساده است.</a>
-                            </h4>
-                            <a class="theme-btn mt-3" href="#"> ادامه مطلب <i class="far fa-arrow-left"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="blog-item wow fadeInUp" data-wow-duration="1s" data-wow-delay=".50s">
-                        <div class="blog-item-img">
-                            <img src="{{media_url}}img/blog/02.jpg" alt="Thumb">
-                        </div>
-                        <div class="blog-item-info">
-                            <div class="blog-item-meta">
-                                <ul>
-                                    <li><a href="#"><i class="far fa-user-circle"></i> نوشته آلیشیا دیویس</a></li>
-                                    <li><a href="#"><i class="far fa-calendar-alt"></i> 30 بهمن،1402 </a></li>
-                                </ul>
-                            </div>
-                            <h4 class="blog-title">
-                                <a href="#">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و ساده است.</a>
-                            </h4>
-                            <a class="theme-btn mt-3" href="#"> ادامه مطلب <i class="far fa-arrow-left"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="blog-item wow fadeInUp" data-wow-duration="1s" data-wow-delay=".75s">
-                        <div class="blog-item-img">
-                            <img src="{{media_url}}img/blog/03.jpg" alt="Thumb">
-                        </div>
-                        <div class="blog-item-info">
-                            <div class="blog-item-meta">
-                                <ul>
-                                    <li><a href="#"><i class="far fa-user-circle"></i> نوشته آلیشیا دیویس</a></li>
-                                    <li><a href="#"><i class="far fa-calendar-alt"></i> 30 بهمن،1402 </a></li>
-                                </ul>
-                            </div>
-                            <h4 class="blog-title">
-                                <a href="#">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و ساده است.</a>
-                            </h4>
-                            <a class="theme-btn mt-3" href="#"> ادامه مطلب <i class="far fa-arrow-left"></i></a>
-                        </div>
-                    </div>
-                </div>
+                {% endfor %}
             </div>
 
             <div class="pagination-area">

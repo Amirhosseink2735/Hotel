@@ -28,16 +28,31 @@ class Blog_Detail(View):
 
 
 #----------------------------------------------------------------
+
 #برای دسته بندی های در صفحه جزعیات مقاله 
+
 def get_blog_group(request):
     groups=BlogGroup.objects.filter(Q(is_active=True)).order_by("-register_date")[:5]
     print(groups)
     return render(request,"blog/get_blog_group.html",{"groups":groups})
 
+#----------------------------------------------------------------
+#برای لیست بلاک ها 
+
+class Blog_lists(View):
+    def get(self,request,slug):
+        blog_group=get_object_or_404(BlogGroup,slug=slug)
+        blogs=Blog.objects.filter(Q(is_active=True) & Q(blog_group=blog_group)).order_by("-register_date")[:6]
+   
+        context={
+            "blogs":blogs,
+            "blog_group":blog_group
+        }
+        
+        return render(request,"blog/blog_list.html",context)
 
 
 #----------------------------------------------------------------
-
 
 
 

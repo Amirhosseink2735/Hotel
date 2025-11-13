@@ -2,7 +2,7 @@
                             <h5 class="widget-title">دسته بندی</h5>
                             <div class="category-list">
                                 {% for group in groups %}
-                                <a href="#"><i class="far fa-arrow-left"></i>{{group.group_name}}</a>
+                                <a href="{% url "blog:blog_list" slug=group.slug %}"><i class="far fa-arrow-left"></i>{{group.group_name}}</a>
                                 {% endfor %}
                             </div>
                         </div>
