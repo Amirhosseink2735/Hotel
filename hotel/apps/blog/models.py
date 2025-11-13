@@ -40,7 +40,7 @@ class Blog(models.Model):
     blog_group=models.ManyToManyField(BlogGroup,verbose_name="والد مقاله",related_name="blog_group1")
     
     def __str__(self):
-        return f"{self.blog_name} - {self.product}"
+        return f"{self.blog_name} - {self.blog_title}"
     
     def get_absolute_url(self):
         return reverse("blog:blog_details", kwargs={"slug": self.slug})
