@@ -10,6 +10,7 @@ urlpatterns = [
     path("forgot_password/",vv.ForgotPassword.as_view(),name="forgot_password"),
     path("verify_user/",vv.Verify_user.as_view(),name="verify_user"),
     path("change_password/",vv.Change_Password.as_view(),name="change_password"),
+    path("dashboard/",vv.Dashboard.as_view(),name="dashboard"),
     
     
 ]

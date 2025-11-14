@@ -5,6 +5,7 @@ from .forms import RegisterForm,LoginForm,ForgotForm,Verify_Form,ChangePassForm
 from django.contrib import messages
 from utils import create_random_code
 from django.contrib.auth import login,logout,authenticate
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 #--------------------------------------------------------------
 #برای ثبت نام 
@@ -168,7 +169,41 @@ class Change_Password(View):
             return redirect("accounts:change_password")
                  
 
-#-----------------------------------------------------------------------------  
+#---------------------------------------------------------------------------------------------------------------------------
+
+
+#از این به بعد برای پنل کاربری است 
+
+
+
+
+#---------------------------------------------------------------------------------------------------------------------------
+
+#برای داشبورد 
+class Dashboard(LoginRequiredMixin,View):
+    def get(self,request):
+        
+        
+        return render(request,"accounts/dashboard.html")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

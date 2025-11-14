@@ -21,7 +21,7 @@
                         <div class="account">
                             {% if user.is_authenticated %}
                             <a href="{% url "accounts:logout_user" %}"><i class="far fa-sign-in"></i>خروج</a>
-                            <a href="#"><i></i>پنل کاربری</a>
+                            <a href="{% url "accounts:dashboard" %}"><i></i>پنل کاربری</a>
                             {% else %}
                             <a href="{% url "accounts:login" %}"><i class="far fa-sign-in"></i>وارد شدن</a>
                             <a href="{% url "accounts:register" %}"><i class="far fa-user-tie"></i>ثبت نام</a>
