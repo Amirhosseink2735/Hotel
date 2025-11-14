@@ -230,14 +230,46 @@ class Peofile(LoginRequiredMixin,View):
         
         
         return render(request,"accounts/profile.html",context)
+    
+#-----------------------------------------------------
+#برای رزرو های من 
+
+class My_Reservations(View):
+    def get(self,request):
+        user=request.user
+        try:
+            customer=get_object_or_404(Customer,user=user)
+            ress=Reservation.objects.filter(Q(customer=customer)).order_by("-register_date")[:8]
+
+            
+            context={
+                "ress":ress,
+                "customer":customer,
+            }
+
+        except:
+            context={
+                
+            }
+        return render(request,"accounts/my_res.html",context)
 
 
+#-----------------------------------------------------
+#برای لغو رزرو 
 
+def delete_res(request,code):
+    res=Reservation.objects.get(res_code=code)
+    if res.status!="completed":
+        res.status="cancelled"
+        res.save()
+        messages.success(request,'رزرو شما با موفقیت لغو شد .',"success")
+    else:
+        messages.error(request,"به دلیل اینکه رزرو در مرحل انجام شده قرار دارد امکان لغو ان وجود ندارد.","danger")
+    
+    
+    return redirect("accounts:my_res")
 
-
-
-
-
+#-----------------------------------------------------
 
 
 

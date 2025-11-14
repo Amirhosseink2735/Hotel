@@ -30,7 +30,7 @@
     <body>
 
 
-
+{% include "partials/messages.html" %}
 {% include "partials/header.html" %}
 
 <main class="main">
@@ -62,8 +62,7 @@
                         <ul class="user-profile-sidebar-list">
                             <li><a class="active" href="{% url "accounts:dashboard" %}"><i class="far fa-gauge-high"></i> داشبورد</a></li>
                             <li><a href="{% url "accounts:peofile" %}"><i class="far fa-user"></i> پروفایل من</a></li>
-                            <li><a href="profile-booking.html"><i class="far fa-shopping-bag"></i> رزرو های من</a></li>
-                            <li><a href="profile-booking-history.html"><i class="far fa-clipboard-list"></i> تاریخچه رزروها</a></li>
+                            <li><a href="{% url "accounts:my_res" %}"><i class="far fa-shopping-bag"></i> رزرو های من</a></li>
                             <li><a href="profile-listing.html"><i class="far fa-globe"></i> لیست من</a></li>
                             <li class="profile-menu">
                                 <a href="#profile-menu" data-bs-toggle="collapse" aria-expanded="false" aria-controls="profile-menu">

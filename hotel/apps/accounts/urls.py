@@ -12,6 +12,8 @@ urlpatterns = [
     path("change_password/",vv.Change_Password.as_view(),name="change_password"),
     path("dashboard/",vv.Dashboard.as_view(),name="dashboard"),
     path("peofile/",vv.Peofile.as_view(),name="peofile"),
+    path("my_res/",vv.My_Reservations.as_view(),name="my_res"),
+    path("delete_res/<uuid:code>",vv.delete_res,name="delete_res"),
     
     
 ]
