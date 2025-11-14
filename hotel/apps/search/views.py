@@ -7,7 +7,7 @@ from django.db.models import Min,Q
 #جستجو کردن 
 class Search_Result(View):
     def get(self,request):
-        city_name=request.GET.get("destination")
+        city_name=request.GET.get("destination").strip()
         city=City.objects.filter(city_name__icontains=city_name).first()
 
         

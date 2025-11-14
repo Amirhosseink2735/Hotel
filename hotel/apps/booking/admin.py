@@ -11,7 +11,7 @@ class ReservationItemInline(admin.TabularInline):
 #-------------------------------------------------------------------------
 @admin.register(Reservation)
 class ReservationAdmin(admin.ModelAdmin):
-    list_display=("customer","hotel","status","checkin_date","checkout_date")
+    list_display=("customer","hotel","status","checkin_date","checkout_date","is_finally")
     list_filter=("register_date","hotel")
     
     inlines=[ReservationItemInline,]

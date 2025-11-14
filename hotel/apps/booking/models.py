@@ -17,6 +17,7 @@ class Reservation(models.Model):
     checkout_date=models.CharField(verbose_name="تاریخ پایان ",max_length=30)
     register_date=models.DateField(default=timezone.now)
     status=models.CharField(max_length=20,choices=STATUS_CHOICES,default="pending",verbose_name="وضعیت رزرو")
+    is_finally=models.BooleanField(default=False,verbose_name="وضعیت نهایی")
     def __str__(self):
         return f"{self.customer} + {self.hotel}"
     

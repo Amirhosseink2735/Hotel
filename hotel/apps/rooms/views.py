@@ -62,7 +62,7 @@ class Hotel_Details(View):
         rooms = hotel.hotel_rooms.all()
         count = rooms.count()
 
-        prices = [item.price for item in rooms]
+        prices = [item.get_price_by_discounts() for item in rooms]
         min_price = min(prices)
         max_price = max(prices)
 

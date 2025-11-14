@@ -85,7 +85,12 @@
 
                                     <div class="room-bottom">
                                         <div class="room-price">
+                                            {% if room.get_price_by_discounts < room.price %}
+                                             <span class="hotel-price-amount"> {{room.get_price_by_discounts|intcomma}} <span class="hotel-price-type">تومان/هر شب</span></span>
+                                              <del style="color:red;"><span class="hotel-price-amount"> {{room.price|intcomma}} <span class="hotel-price-type">تومان/هر شب</span></span></del>
+                                            {% else %}
                                             <span class="hotel-price-amount"> {{room.price|intcomma}} <span class="hotel-price-type">تومان/هر شب</span></span>
+                                            {% endif %}
                                         </div>
                                         <div class="room-text-btn">
                                             <a href="{{room.get_absolute_url}}">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>

@@ -32,11 +32,14 @@ class Submit_Booking_Hotel(LoginRequiredMixin,View):
             checkin_date=request.GET.get("journey-date"),
             checkout_date=request.GET.get("return-date"), 
         )
+        price=room.price
+        if room.get_price_by_discounts:
+            price=room.get_price_by_discounts()
         
         reservitem=ReservationItem.objects.create(
             room=room,
             reservation=reserv,
-            price=room.price,
+            price=price,
         )
         
         

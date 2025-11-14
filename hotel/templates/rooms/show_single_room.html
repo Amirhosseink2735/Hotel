@@ -126,7 +126,11 @@
                                 <div class="listing-price">
                                     <h4 class="listing-price-tag">کتاب پرفروش</h4>
                                     <div class="listing-price-amount">
-                                        از <span>45 تومان</span> <del>{{room.price|intcomma}} تومان</del>
+                                        {% if room.get_price_by_discounts < room.price %}
+                                         <span>{{room.get_price_by_discounts|intcomma}} تومان</span> <del>{{room.price|intcomma}} تومان</del>
+                                        {% else %}
+                                        <span>{{room.price|intcomma}} تومان</span>
+                                        {% endif %}
                                     </div>
                                 </div>
                                 <div class="search-form">

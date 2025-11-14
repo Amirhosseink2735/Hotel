@@ -1,7 +1,7 @@
 from django.db import models
 from django.db import models
 from django.core.validators import MinValueValidator,MaxValueValidator
-from apps.rooms.models import Hotel
+from apps.rooms.models import HotelRoom
 
 #-----------------------------------------------------------------------------------
     
@@ -26,7 +26,7 @@ class DiscountBasket(models.Model):
     
 class DiscountBasketDetails(models.Model):
     discount_basket=models.ForeignKey(DiscountBasket,on_delete=models.CASCADE,verbose_name="سبد تخفیف",related_name="discount_basket_details1")
-    hotel=models.ForeignKey(Hotel,on_delete=models.CASCADE,verbose_name="هتل",related_name="discount_basket_details2")
+    room=models.ForeignKey(HotelRoom,on_delete=models.CASCADE,verbose_name="اتاق",related_name="discount_basket_details2")
 
 
 #-----------------------------------------------------------------------------------

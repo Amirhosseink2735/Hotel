@@ -161,6 +161,25 @@ class HotelRoom(models.Model):
 
         return status       
     
+    def get_price_by_discounts(self):
+        discount=0
+        l1=[]
+        for item in self.discount_basket_details2.all():
+            if(
+                item.discount_basket.start_date <= timezone.now() and 
+                item.discount_basket.end_date >= timezone.now() and
+                item.discount_basket.is_active ==True
+            ):
+                l1.append(item.discount_basket.discount)
+        if len(l1):
+            discount=max(l1)
+        
+        d_price=self.price - (self.price*discount/100)
+        return d_price
+    
+    
+    
+    
     class Meta:
         verbose_name="مشخصات اتاق هتل ها "
         verbose_name_plural="مشخصات اتاق های هتل ها "
