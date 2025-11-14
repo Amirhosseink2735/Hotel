@@ -26,7 +26,7 @@ class DiscountBasket(models.Model):
     
 class DiscountBasketDetails(models.Model):
     discount_basket=models.ForeignKey(DiscountBasket,on_delete=models.CASCADE,verbose_name="سبد تخفیف",related_name="discount_basket_details1")
-    product=models.ForeignKey(Hotel,on_delete=models.CASCADE,verbose_name="هتل",related_name="discount_basket_details2")
+    hotel=models.ForeignKey(Hotel,on_delete=models.CASCADE,verbose_name="هتل",related_name="discount_basket_details2")
 
 
 #-----------------------------------------------------------------------------------
