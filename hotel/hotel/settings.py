@@ -46,6 +46,8 @@ INSTALLED_APPS = [
     "apps.favorites.apps.FavoritesConfig",
     "apps.search.apps.SearchConfig",
     "apps.blog.apps.BlogConfig",
+    "apps.discounts.apps.DiscountsConfig",
+    
 ]
 
 MIDDLEWARE = [
