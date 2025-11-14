@@ -199,14 +199,37 @@ class Dashboard(LoginRequiredMixin,View):
             }
 
         except:
-            pass
+            context={
+                "pending_res_count":0,
+                "completed_res_count":0
+                
+            }
         
         return render(request,"accounts/dashboard.html",context)
 
 
 #-----------------------------------------------------
 
-
+#برای پروفایل
+class Peofile(LoginRequiredMixin,View):
+    def get(self,request):
+        user=request.user
+        try:
+            customer=get_object_or_404(Customer,user=user)
+            
+            context={
+                "address":customer.address,
+                "user":user   
+            }
+        except:
+            context={
+                "user":user,
+            }
+        
+        
+        
+        
+        return render(request,"accounts/profile.html",context)
 
 
 
