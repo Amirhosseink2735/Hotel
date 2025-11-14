@@ -1,6 +1,6 @@
 {% extends "user_main_panel.html" %}
 
-
+{% load humanize %}
 
 
 {% block content %}
@@ -12,8 +12,8 @@
                             <div class="col-md-6 col-lg-4">
                                 <div class="dashboard-widget dashboard-widget-color-1">
                                     <div class="dashboard-widget-info">
-                                        <h1>120</h1>
-                                        <span>تمام رزرو ها</span>
+                                        <h1>{{pending_res_count}}</h1>
+                                        <span>رزرو های در انتظار تایید</span>
                                     </div>
                                     <div class="dashboard-widget-icon">
                                         <i class="fal fa-shopping-bag"></i>
@@ -23,88 +23,18 @@
                             <div class="col-md-6 col-lg-4">
                                 <div class="dashboard-widget dashboard-widget-color-2">
                                     <div class="dashboard-widget-info">
-                                        <h1>26</h1>
-                                        <span>رزرو های حاضر</span>
+                                        <h1>{{completed_res_count}}</h1>
+                                        <span>رزرو های  در وضعیت انجام شده </span>
                                     </div>
                                     <div class="dashboard-widget-icon">
                                         <i class="fal fa-loader"></i>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6 col-lg-4">
-                                <div class="dashboard-widget dashboard-widget-color-3">
-                                    <div class="dashboard-widget-info">
-                                        <h1>60000 تومان</h1>
-                                        <span>شما دریافت کردید</span>
-                                    </div>
-                                    <div class="dashboard-widget-icon">
-                                        <i class="fal fa-sack-dollar"></i>
-                                    </div>
-                                </div>
-                            </div>
+
                         </div>
                         <div class="row">
-                            <div class="col-lg-8">
-                                <div class="user-profile-card">
-                                    <h4 class="user-profile-card-title">نمودار فروش</h4>
-                                    <div class="row">
-                                        <div class="col-lg-12">
-                                            <div id="chart"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-4">
-                                <div class="user-profile-card">
-                                    <h4 class="user-profile-card-title">اطلاعیه</h4>
-                                    <div class="user-notification">
-                                        <div class="user-notification-item">
-                                            <a href="#">
-                                                <div class="user-notification-icon">
-                                                    <i class="far fa-home"></i>
-                                                </div>
-                                                <div class="user-notification-info">
-                                                    <p>رزرو شما <b>#123456</b> هتل رولتاک تایید شد!</p>
-                                                    <span>همین الان</span>
-                                                </div>
-                                            </a>
-                                        </div>
-                                        <div class="user-notification-item">
-                                            <a href="#">
-                                                <div class="user-notification-icon">
-                                                    <i class="far fa-envelope"></i>
-                                                </div>
-                                                <div class="user-notification-info">
-                                                    <p>رزرو شما <b>#123456</b> هتل رولتاک تایید شد!</p>
-                                                    <span>15 دقیقه قبل</span>
-                                                </div>
-                                            </a>
-                                        </div>
-                                        <div class="user-notification-item">
-                                            <a href="#">
-                                                <div class="user-notification-icon">
-                                                    <i class="far fa-heart"></i>
-                                                </div>
-                                                <div class="user-notification-info">
-                                                    <p>رزرو شما <b>#123456</b> هتل رولتاک تایید شد!</p>
-                                                    <span>15 روز پیش</span>
-                                                </div>
-                                            </a>
-                                        </div>
-                                        <div class="user-notification-item">
-                                            <a href="#">
-                                                <div class="user-notification-icon">
-                                                    <i class="far fa-comment"></i>
-                                                </div>
-                                                <div class="user-notification-info">
-                                                    <p>رزرو شما <b>#123456</b> هتل رولتاک تایید شد!</p>
-                                                    <span>2 ماه پیش</span>
-                                                </div>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+
                             <div class="col-lg-12">
                                 <div class="user-profile-card profile-booking">
                                     <h4 class="user-profile-card-title">رزرو اخیر</h4>
@@ -112,7 +42,7 @@
                                         <table class="table text-nowrap">
                                             <thead>
                                             <tr>
-                                                <th>نه</th>
+
                                                 <th>شناسه رزرو</th>
                                                 <th>نوع</th>
                                                 <th>تاریخ</th>
@@ -122,61 +52,19 @@
                                             </tr>
                                             </thead>
                                             <tbody>
+                                                {% for res in ress %}
                                             <tr>
-                                                <td>01.</td>
-                                                <td><b>#12453</b></td>
+
+                                                <td><b>{{res.res_code}}</b></td>
                                                 <td>هتل</td>
-                                                <td> 22 مهر ، 1402</td>
-                                                <td>11000 تومان</td>
-                                                <td><span class="badge badge-success">تکمیل شده</span></td>
+                                                <td> {{res.register_date}}</td>
+                                                <td>{{res.total_price|intcomma}} تومان</td>
+                                                <td><span class="badge badge-success">{{res.get_status_display}}</span></td>
                                                 <td>
                                                     <a href="#" class="btn btn-outline-secondary btn-sm"><i class="far fa-eye"></i></a>
                                                 </td>
                                             </tr>
-                                            <tr>
-                                                <td>02.</td>
-                                                <td><b>#12453</b></td>
-                                                <td>پرواز</td>
-                                                <td> 22 مهر ، 1402</td>
-                                                <td>11000 تومان</td>
-                                                <td><span class="badge badge-success">تکمیل شده</span></td>
-                                                <td>
-                                                    <a href="#" class="btn btn-outline-secondary btn-sm"><i class="far fa-eye"></i></a>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>03.</td>
-                                                <td><b>#12453</b></td>
-                                                <td>فعالیت</td>
-                                                <td> 22 مهر ، 1402</td>
-                                                <td>11000 تومان</td>
-                                                <td><span class="badge badge-warning">انتظار</span></td>
-                                                <td>
-                                                    <a href="#" class="btn btn-outline-secondary btn-sm"><i class="far fa-eye"></i></a>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>04.</td>
-                                                <td><b>#12453</b></td>
-                                                <td>ماشین</td>
-                                                <td> 22 مهر ، 1402</td>
-                                                <td>11000 تومان</td>
-                                                <td><span class="badge badge-success">تکمیل شده</span></td>
-                                                <td>
-                                                    <a href="#" class="btn btn-outline-secondary btn-sm"><i class="far fa-eye"></i></a>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>05.</td>
-                                                <td><b>#12453</b></td>
-                                                <td>کشتی</td>
-                                                <td> 22 مهر ، 1402</td>
-                                                <td>11000 تومان</td>
-                                                <td><span class="badge badge-danger">کنسل شده</span></td>
-                                                <td>
-                                                    <a href="#" class="btn btn-outline-secondary btn-sm"><i class="far fa-eye"></i></a>
-                                                </td>
-                                            </tr>
+                                            {% endfor %}
                                             </tbody>
                                         </table>
                                     </div>

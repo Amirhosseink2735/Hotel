@@ -1,11 +1,13 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from django.views import View
+from django.db.models import Q
 from .models import Customuser,Customer
 from .forms import RegisterForm,LoginForm,ForgotForm,Verify_Form,ChangePassForm
 from django.contrib import messages
 from utils import create_random_code
 from django.contrib.auth import login,logout,authenticate
 from django.contrib.auth.mixins import LoginRequiredMixin
+from apps.booking.models import Reservation,ReservationItem
 
 #--------------------------------------------------------------
 #برای ثبت نام 
@@ -182,12 +184,27 @@ class Change_Password(View):
 #برای داشبورد 
 class Dashboard(LoginRequiredMixin,View):
     def get(self,request):
+        user=request.user
+        try:
+            customer=get_object_or_404(Customer,user=user)
+            ress=Reservation.objects.filter(Q(customer=customer)).order_by("-register_date")[:8]
+            pending_res_count=Reservation.objects.filter(Q(customer=customer) & Q(status="pending")).count()
+            completed_res_count=Reservation.objects.filter(Q(customer=customer) & Q(status="completed")).count()
+            
+            context={
+                "ress":ress,
+                "customer":customer,
+                "pending_res_count":pending_res_count,
+                "completed_res_count":completed_res_count
+            }
+
+        except:
+            pass
         
-        
-        return render(request,"accounts/dashboard.html")
+        return render(request,"accounts/dashboard.html",context)
 
 
-
+#-----------------------------------------------------
 
 
 
