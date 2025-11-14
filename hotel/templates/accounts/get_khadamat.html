@@ -1,0 +1,10 @@
+                                            {% for khadmat in khadmats %}
+                                            <div class="col-6 col-md-3">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" name="aminity" type="checkbox" value="{{khadmat.id}}">
+                                                    <label class="form-check-label" for="aminity1">
+                                                       {{khadmat.title}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            {% endfor %}

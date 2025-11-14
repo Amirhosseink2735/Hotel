@@ -14,6 +14,7 @@ urlpatterns = [
     path("peofile/",vv.Peofile.as_view(),name="peofile"),
     path("my_res/",vv.My_Reservations.as_view(),name="my_res"),
     path("delete_res/<uuid:code>",vv.delete_res,name="delete_res"),
-    
+    path("add_hotel/",vv.Add_Hotel_BY_User.as_view(),name="add_hotel"),
+    path("get_khadamat/",vv.get_khadamat,name="get_khadamat"),
     
 ]

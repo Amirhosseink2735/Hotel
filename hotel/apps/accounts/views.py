@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from django.views import View
-from django.db.models import Q
+from django.db.models import Q,Min
 from .models import Customuser,Customer
 from .forms import RegisterForm,LoginForm,ForgotForm,Verify_Form,ChangePassForm
 from django.contrib import messages
@@ -8,6 +8,7 @@ from utils import create_random_code
 from django.contrib.auth import login,logout,authenticate
 from django.contrib.auth.mixins import LoginRequiredMixin
 from apps.booking.models import Reservation,ReservationItem
+from apps.rooms.models import City,Hotel,Khdamat
 
 #--------------------------------------------------------------
 #برای ثبت نام 
@@ -270,12 +271,21 @@ def delete_res(request,code):
     return redirect("accounts:my_res")
 
 #-----------------------------------------------------
+#برای افزودن هتل توسط کابر
+
+class Add_Hotel_BY_User(LoginRequiredMixin,View):
+    def get(self,request):
+        
+        
+        return render(request,"accounts/add_hotel_user.html")
 
 
+#-----------------------------------------------------
 
+def get_khadamat(request):
+    khadmats = Khdamat.objects.values('title').annotate(id=Min('id'))
+    khadmats = Khdamat.objects.filter(id__in=[item['id'] for item in khadmats])[:5]
+    print(khadmats)
+    return render(request,"accounts/get_khadamat.html",{"khadmats":khadmats})
 
-
-
-
-
-
+#-----------------------------------------------------
