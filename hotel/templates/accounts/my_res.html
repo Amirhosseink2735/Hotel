@@ -1,7 +1,7 @@
 {% extends "user_main_panel.html" %}
 
 {% block title %}رزرو های من {% endblock title %}
-
+{% load humanize %}
 
 {% block content %}
 
@@ -28,7 +28,7 @@
                                         <td><b>{{res.res_code}}</b></td>
                                         <td>هتل</td>
                                         <td>{{res.register_date}}</td>
-                                        <td>{{res.total_price}} تومان</td>
+                                        <td>{{res.total_price|intcomma}} تومان</td>
                                         <td><span class="badge badge-success">{{res.get_status_display}}</span></td>
                                         <td>
                                             <a href="#" class="btn btn-outline-secondary btn-sm"><i class="far fa-eye"></i></a>

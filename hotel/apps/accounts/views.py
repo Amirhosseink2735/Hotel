@@ -274,18 +274,48 @@ def delete_res(request,code):
 #برای افزودن هتل توسط کابر
 
 class Add_Hotel_BY_User(LoginRequiredMixin,View):
-    def get(self,request):
-        
-        
+    def get(self,request):        
         return render(request,"accounts/add_hotel_user.html")
 
+    def post(self,request):
+        user=request.user
+        khdamat_listid=request.POST.getlist("khdamats")
+        hotel_name=request.POST.get("hotel_name")
+        room_count=request.POST.get("room_count")
+        city_name=request.POST.get("city")
+        city_name_strip=city_name.strip()
+        address=request.POST.get("address")
+        description=request.POST.get("description")
+        star=request.POST.get("star")
+        agree=request.POST.get("agree")
+        try:
+            city=City.objects.get(city_name=city_name_strip)
+        except:
+            messages.error(request,"شهر مورد نظر وجود ندارد .","danger")
+            return redirect("accounts:add_hotel")
+        if agree=="agree":
+            hotel=Hotel.objects.create(
+                hotel_name=hotel_name,
+                count_of_livingrooms=room_count,
+                address=address,
+                descriptions=description,
+                star=star,
+                is_active=False,
+                city=city
+                
+            )
+            messages.success(request,"هتل باموفقیت ثبت شد پس از بررسی به حالت فعال تبدیل می شود ","success")
+            return redirect("accounts:add_hotel")
+        
+        else:
+            messages.error(request,"لطفا با شرایط خدمات و سیاست حفظ حریم خصوصی موافقت کنید.","danger")
+            return redirect("accounts:add_hotel")
 
 #-----------------------------------------------------
 
 def get_khadamat(request):
     khadmats = Khdamat.objects.values('title').annotate(id=Min('id'))
     khadmats = Khdamat.objects.filter(id__in=[item['id'] for item in khadmats])[:5]
-    print(khadmats)
     return render(request,"accounts/get_khadamat.html",{"khadmats":khadmats})
 
 #-----------------------------------------------------

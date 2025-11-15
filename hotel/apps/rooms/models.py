@@ -86,11 +86,14 @@ class Feature(models.Model):
         verbose_name_plural="ویزگی ها"
         
 #------------------------------------------------------------------------------
+from apps.accounts.models import Customuser
+from slugify import slugify 
 class Hotel(models.Model):
     hotel_name=models.CharField(max_length=60,verbose_name="نام هتل")
+    user=models.ForeignKey(Customuser,verbose_name="کاربر ثبت کننده ",null=True,blank=True,related_name="user_hotel",on_delete=models.CASCADE)
     address=models.TextField(verbose_name="ادرس هتل :")
     city=models.ForeignKey(City,on_delete=models.CASCADE,verbose_name="شهر هتل",related_name="city_of_hotel")
-    hotel_group=models.ForeignKey(Hotel_Group,on_delete=models.CASCADE,verbose_name="گروه هتل ",related_name="group_of_hotel")
+    hotel_group=models.ForeignKey(Hotel_Group,on_delete=models.CASCADE,verbose_name="گروه هتل ",related_name="group_of_hotel",null=True,blank=True)
     count_of_livingrooms=models.PositiveIntegerField(verbose_name="تعدادلابی ",default=1)
     file_upload=FileUpload("img","hotel")
     image_name=models.ImageField(verbose_name="تصویر اصلی هتل ",upload_to=file_upload.upload_to)
@@ -100,6 +103,25 @@ class Hotel(models.Model):
     published_date=models.DateTimeField(auto_now=True,verbose_name="تارخ اخرین بروزرسانی")
     star=models.IntegerField(default=1,verbose_name="تعداد ستاره هتل ")
     features=models.ManyToManyField(Feature,through="hotelFeature")
+    descriptions=models.TextField(verbose_name="توضیحات اتاق ",null=True,blank=True)
+    
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base_slug = slugify(self.hotel_name)
+            slug = base_slug
+            counter = 1
+
+            while Hotel.objects.filter(slug=slug).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
+
+            self.slug = slug
+
+        super().save(*args, **kwargs)
+    
+    
+    
     
     def __str__(self):
         return f"{self.hotel_name} "

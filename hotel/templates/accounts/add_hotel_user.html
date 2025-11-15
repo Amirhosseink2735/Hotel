@@ -15,65 +15,53 @@
                             <div class="col-lg-12">
                                 <div class="add-listing-form">
                                     <h5 class="mb-4">اطلاعات اولیه</h5>
-                                    <form action="#">
+                                    <form action="#" method="post">
+                                        {% csrf_token %}
                                         <div class="row align-items-center">
                                             <div class="col-lg-6">
                                                 <div class="form-group">
                                                     <label>نام هتل</label>
-                                                    <input type="text" class="form-control" placeholder="نام را وارد کنید">
+                                                    <input required type="text" class="form-control" name="hotel_name" placeholder="نام را وارد کنید">
                                                 </div>
                                             </div>
                                             <div class="col-lg-6">
                                                 <div class="form-group">
-                                                    <label>تعداد کل اتاق ها و سوئیت ها</label>
-                                                    <input type="text" class="form-control" placeholder="کل اتاق ها را وارد کنید">
+                                                    <label>تعداد لابی </label>
+                                                    <input required type="text" class="form-control" name="room_count" placeholder="تعداد کل لابی ">
                                                 </div>
                                             </div>
                                             <div class="col-lg-6">
                                                 <div class="form-group">
-                                                    <label>قیمت</label>
-                                                    <input type="text" class="form-control" placeholder="شرکت، پروژه">
+                                                    <label>تعداد ستاره</label>
+                                                    <input required type="number" class="form-control" name="star" placeholder="تعداد ستاره ">
                                                 </div>
-                                            </div>
-                                         
+                                            </div>                                         
                                             <h5 class="my-4">موقعیت</h5>
                                             <div class="col-lg-4">
                                                 <div class="form-group">
                                                     <label>شهر</label>
-                                                    <input type="text" class="form-control" placeholder="شهر را وارد کنید">
+                                                    <input required type="text" class="form-control" name="city" placeholder="شهر را وارد کنید">
                                                 </div>
                                             </div>
                                             <div class="col-lg-12">
                                                 <div class="form-group">
                                                     <label>آدرس</label>
-                                                    <input type="text" class="form-control" placeholder="آدرس را وارد کنید">
+                                                    <input required type="text" class="form-control" name="address" placeholder="آدرس را وارد کنید">
                                                 </div>
                                             </div>
-
-                                            <h5 class="my-4">اطلاعات هتل شما</h5>
-                                            <h5 class="my-4">آپلود تصاویر</h5>
-                                            <div class="col-lg-12">
-                                                <div class="form-group">
-                                                    <div class="listing-upload-wrapper">
-                                                        <div class="listing-img-upload">
-                                                            <span><i class="far fa-images"></i> آپلود تصاویر لیست</span>
-                                                        </div>
-                                                        <input type="file" class="listing-img-file" multiple>
-                                                    </div>
-                                                </div>
                                             </div>
                                             <h5 class="my-4">اطلاعات تفصیلی</h5>
                                             <div class="col-lg-12">
                                                 <div class="form-group">
                                                     <label>شرح</label>
-                                                    <textarea class="form-control" placeholder="توضیحات را بنویسید" cols="30" rows="5"></textarea>
+                                                    <textarea required class="form-control" name="description" placeholder="توضیحات را بنویسید" cols="30" rows="5"></textarea>
                                                 </div>
                                             </div>
                                             <h5 class="my-4">امکانات رفاهی</h5>
                                             {% render_partial 'accounts:get_khadamat' %}
                                             <div class="col-12 mt-4">
                                                 <div class="form-check">
-                                                    <input class="form-check-input" name="agree" type="checkbox" value id="agree">
+                                                    <input class="form-check-input" name="agree" type="checkbox" value="agree">
                                                     <label class="form-check-label" for="agree">
                                                         من با شرایط خدمات و سیاست حفظ حریم خصوصی شما موافقم.
                                                     </label>
