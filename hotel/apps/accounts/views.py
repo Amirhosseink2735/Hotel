@@ -319,3 +319,23 @@ def get_khadamat(request):
     return render(request,"accounts/get_khadamat.html",{"khadmats":khadmats})
 
 #-----------------------------------------------------
+
+#برای نمایش لیست من 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
