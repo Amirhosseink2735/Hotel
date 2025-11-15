@@ -104,6 +104,7 @@ class Hotel(models.Model):
     star=models.IntegerField(default=1,verbose_name="تعداد ستاره هتل ")
     features=models.ManyToManyField(Feature,through="hotelFeature")
     descriptions=models.TextField(verbose_name="توضیحات اتاق ",null=True,blank=True)
+    by_user=models.BooleanField(verbose_name="اضافه شده توسط کاربر",default=False)
     
 
     def save(self, *args, **kwargs):

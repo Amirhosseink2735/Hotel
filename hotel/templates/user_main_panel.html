@@ -63,7 +63,7 @@
                             <li><a class="active" href="{% url "accounts:dashboard" %}"><i class="far fa-gauge-high"></i> داشبورد</a></li>
                             <li><a href="{% url "accounts:peofile" %}"><i class="far fa-user"></i> پروفایل من</a></li>
                             <li><a href="{% url "accounts:my_res" %}"><i class="far fa-shopping-bag"></i> رزرو های من</a></li>
-                            <li><a href="profile-listing.html"><i class="far fa-globe"></i> لیست من</a></li>
+                            <li><a href="{% url "accounts:my_list" %}"><i class="far fa-globe"></i> لیست من</a></li>
                             <li class="profile-menu">
                                 <a href="#profile-menu" data-bs-toggle="collapse" aria-expanded="false" aria-controls="profile-menu">
                                     <i class="far fa-plus-circle"></i> افزودن لیست <i class="far fa-angle-down profile-menu-angle"></i>
@@ -75,11 +75,8 @@
                                 </div>
                             </li>
                            <li><a href="profile-wishlist.html"><i class="far fa-heart"></i> علاقه مندی های من</a></li>
-    <li><a href="profile-message.html"><i class="far fa-envelope"></i> پیام ها <span class="badge">02</span></a></li>
-    <li><a href="profile-wallet.html"><i class="far fa-wallet"></i> کیف پول من</a></li>
-    <li><a href="profile-notification.html"><i class="far fa-bell"></i> اطلاعیه <span class="badge">05</span></a></li>
-    <li><a href="profile-setting.html"><i class="far fa-cog"></i> تنظیمات</a></li>
-    <li><a href="#"><i class="far fa-sign-out"></i> خروج</a></li>
+                            <li><a href="profile-setting.html"><i class="far fa-cog"></i> تنظیمات</a></li>
+                            <li><a href="#"><i class="far fa-sign-out"></i> خروج</a></li>
                         </ul>
                     </div>
                 </div>

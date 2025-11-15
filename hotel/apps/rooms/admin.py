@@ -65,7 +65,7 @@ def de_active_hotel(modeladmin,request,queryset):
 
 @admin.register(Hotel)
 class HotelAdmin(admin.ModelAdmin):
-    list_display=("hotel_name","is_active","hotel_group","count_of_livingrooms","city")
+    list_display=("hotel_name","is_active","hotel_group","count_of_livingrooms","city","by_user")
     list_filter=("is_active","hotel_group")
     list_editable=("is_active",)
     inlines=[Hotel_room_inline,HotelFeatureAdmin,KadamatAdmin]

@@ -16,5 +16,7 @@ urlpatterns = [
     path("delete_res/<uuid:code>",vv.delete_res,name="delete_res"),
     path("add_hotel/",vv.Add_Hotel_BY_User.as_view(),name="add_hotel"),
     path("get_khadamat/",vv.get_khadamat,name="get_khadamat"),
+    path("my_list/",vv.My_List.as_view(),name="my_list"),
+    path("delete_from_mylist/<slug:slug>",vv.delete_from_mylist,name="delete_from_mylist"),
     
 ]

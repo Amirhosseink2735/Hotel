@@ -301,7 +301,9 @@ class Add_Hotel_BY_User(LoginRequiredMixin,View):
                 descriptions=description,
                 star=star,
                 is_active=False,
-                city=city
+                city=city,
+                by_user=True,
+                user=user
                 
             )
             messages.success(request,"هتل باموفقیت ثبت شد پس از بررسی به حالت فعال تبدیل می شود ","success")
@@ -321,14 +323,31 @@ def get_khadamat(request):
 #-----------------------------------------------------
 
 #برای نمایش لیست من 
+class My_List(View):
+    def get(self,request):
+        user=request.user
+        hotels=Hotel.objects.filter(user=user,by_user=True)[:8]
+
+        return render(request,"accounts/my_list.html",{"hotels":hotels})
 
 
+#-----------------------------------------------------
 
+#برای حذف از نمایش از لیست من 
+def delete_from_mylist(request,slug):
+    user=request.user
+    hotel=get_object_or_404(Hotel,slug=slug)
+    if hotel.by_user==True and hotel.user==user:
+        hotel.delete()
+        messages.success(request,"با موفقیت حذف شد")
+    else:
+        messages.error(request,"این هتل توانایی حذف شدن را ندارد .")
+        
+    
+    
+    return redirect("accounts:my_list")
 
-
-
-
-
+#-----------------------------------------------------
 
 
 
