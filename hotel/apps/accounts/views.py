@@ -9,6 +9,7 @@ from django.contrib.auth import login,logout,authenticate
 from django.contrib.auth.mixins import LoginRequiredMixin
 from apps.booking.models import Reservation,ReservationItem
 from apps.rooms.models import City,Hotel,Khdamat
+from apps.favorites.models import Favorite
 
 #--------------------------------------------------------------
 #برای ثبت نام 
@@ -348,6 +349,32 @@ def delete_from_mylist(request,slug):
     return redirect("accounts:my_list")
 
 #-----------------------------------------------------
+
+
+#برای نمایش علاقه مندی ها 
+class Show_Wishlist(LoginRequiredMixin,View):
+    def get(self,request):
+        hotels=Favorite.objects.filter(Q(favorite_user=request.user)&Q(hotel_room=None))
+        return render(request,"accounts/wishlist.html",{"hotels":hotels})
+
+
+
+#-----------------------------------------------------
+
+#حذف از علاقه مندی ها 
+def delete_from_wishlist(request,slug):
+    hotel=get_object_or_404(Hotel,slug=slug)
+    fav=Favorite.objects.get(Q(hotel=hotel)&Q(favorite_user=request.user)).delete()
+    messages.success(request,"با موفقیت از لیست علاقه ندی ها حذف شد .","success")
+    return redirect('accounts:show_wishlist')
+#-----------------------------------------------------
+
+
+
+
+
+
+
 
 
 

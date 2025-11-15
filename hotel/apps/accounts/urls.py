@@ -18,5 +18,9 @@ urlpatterns = [
     path("get_khadamat/",vv.get_khadamat,name="get_khadamat"),
     path("my_list/",vv.My_List.as_view(),name="my_list"),
     path("delete_from_mylist/<slug:slug>",vv.delete_from_mylist,name="delete_from_mylist"),
+    path("show_wishlist/",vv.Show_Wishlist.as_view(),name="show_wishlist"),
+    path("delete_from_wishlist/<slug:slug>",vv.delete_from_wishlist,name="delete_from_wishlist"),
+
+
     
 ]

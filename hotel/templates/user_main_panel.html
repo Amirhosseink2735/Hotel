@@ -74,7 +74,7 @@
                                     </ul>
                                 </div>
                             </li>
-                           <li><a href="profile-wishlist.html"><i class="far fa-heart"></i> علاقه مندی های من</a></li>
+                           <li><a href="{% url "accounts:show_wishlist" %}"><i class="far fa-heart"></i> علاقه مندی های من</a></li>
                             <li><a href="profile-setting.html"><i class="far fa-cog"></i> تنظیمات</a></li>
                             <li><a href="#"><i class="far fa-sign-out"></i> خروج</a></li>
                         </ul>
@@ -127,5 +127,29 @@
         <script src="{% static "assets/js/apexcharts.min.js" %}"></script>
         <script src="{% static "assets/js/apexchart-custom.js" %}"></script>
         <script src="{% static "assets/js/main.js" %}"></script>
+
+
+    <script>
+function add_favorite_hotel(hotel_id) {
+            
+            $.ajax({
+            type:"GET",
+            url:"/fav/add_hotel/",
+            data:{
+              hotel_id:hotel_id,
+            },
+            success: function(res) {      
+              alert(res);
+            },
+    });
+    }
+    
+
+</script>
+
+
+
+
+        
     </body>
 </html>

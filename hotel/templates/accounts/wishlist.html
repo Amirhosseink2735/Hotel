@@ -14,158 +14,26 @@
                         <div class="user-profile-card">
                             <h4 class="user-profile-card-title">فهرست من</h4>
                             <div class="row mt-30">
+                                {% for h in hotels %}
                                 <div class="col-md-6 col-lg-4">
                                     <div class="hotel-item">
                                         <div class="hotel-img">
-                                            <img src="{{media_url}}img/hotel/01.jpg" alt>
-                                            <a href="#" class="add-wishlist"><i class="far fa-heart"></i></a>
+                                            <img src="{{media_url}}{{h.hotel.image_name}}" alt>
+                                            <a href="{% url "accounts:delete_from_wishlist" slug=h.hotel.slug %}"  class="add-wishlist"><i class="far fa-trash"></i></a>
                                         </div>
                                         <div class="hotel-content">
-                                            <h4 class="hotel-title"><a href="#">هتل وسترن گرنت پارک</a></h4>
-                                            <p><i class="far fa-location-dot"></i> 25/B جاده میلف خیابان انقلاب</p>
-                                            <div class="hotel-rate">
-                                                <span class="badge"><i class="fal fa-star"></i> 5.0</span>
-                                                <span class="hotel-rate-type">عالی</span>
-                                                <span class="hotel-rate-review">(2.5k بررسی)</span>
-                                            </div>
+                                            <h4 class="hotel-title"><a href="{% url "rooms:hotel_details" slug=h.hotel.slug %}">{{h.hotel.hotel_name}}</a></h4>
+                                            <p><i class="far fa-location-dot"></i>{{h.hotel.address}}</p>
+
                                             <div class="hotel-bottom">
-                                                <div class="hotel-price">
-                                                    <span class="hotel-price-amount"> 300 <span class="hotel-price-type">تومان/هر شب</span></span>
-                                                </div>
                                                 <div class="hotel-text-btn">
-                                                    <a href="#">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>
+                                                    <a href="{% url "rooms:hotel_details" slug=h.hotel.slug %}" >نمایش جزئیات <i class="fas fa-arrow-left"></i></a>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6 col-lg-4">
-                                    <div class="hotel-item">
-                                        <div class="hotel-img">
-                                            <span class="badge">ویژه</span>
-                                            <img src="{{media_url}}img/hotel/02.jpg" alt>
-                                            <a href="#" class="add-wishlist"><i class="far fa-heart"></i></a>
-                                        </div>
-                                        <div class="hotel-content">
-                                            <h4 class="hotel-title"><a href="#">هتل وسترن گرنت پارک</a></h4>
-                                            <p><i class="far fa-location-dot"></i> 25/B جاده میلف خیابان انقلاب</p>
-                                            <div class="hotel-rate">
-                                                <span class="badge"><i class="fal fa-star"></i> 5.0</span>
-                                                <span class="hotel-rate-type">عالی</span>
-                                                <span class="hotel-rate-review">(2.5k بررسی)</span>
-                                            </div>
-                                            <div class="hotel-bottom">
-                                                <div class="hotel-price">
-                                                    <span class="hotel-price-amount"> 300 <span class="hotel-price-type">تومان/هر شب</span></span>
-                                                </div>
-                                                <div class="hotel-text-btn">
-                                                    <a href="#">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 col-lg-4">
-                                    <div class="hotel-item">
-                                        <div class="hotel-img">
-                                            <img src="{{media_url}}img/hotel/03.jpg" alt>
-                                            <a href="#" class="add-wishlist"><i class="far fa-heart"></i></a>
-                                        </div>
-                                        <div class="hotel-content">
-                                            <h4 class="hotel-title"><a href="#">هتل وسترن گرنت پارک</a></h4>
-                                            <p><i class="far fa-location-dot"></i> 25/B جاده میلف خیابان انقلاب</p>
-                                            <div class="hotel-rate">
-                                                <span class="badge"><i class="fal fa-star"></i> 5.0</span>
-                                                <span class="hotel-rate-type">عالی</span>
-                                                <span class="hotel-rate-review">(2.5k بررسی)</span>
-                                            </div>
-                                            <div class="hotel-bottom">
-                                                <div class="hotel-price">
-                                                    <span class="hotel-price-amount"> 300 <span class="hotel-price-type">تومان/هر شب</span></span>
-                                                </div>
-                                                <div class="hotel-text-btn">
-                                                    <a href="#">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 col-lg-4">
-                                    <div class="hotel-item">
-                                        <div class="hotel-img">
-                                            <img src="{{media_url}}img/hotel/04.jpg" alt>
-                                            <a href="#" class="add-wishlist"><i class="far fa-heart"></i></a>
-                                        </div>
-                                        <div class="hotel-content">
-                                            <h4 class="hotel-title"><a href="#">هتل وسترن گرنت پارک</a></h4>
-                                            <p><i class="far fa-location-dot"></i> 25/B جاده میلف خیابان انقلاب</p>
-                                            <div class="hotel-rate">
-                                                <span class="badge"><i class="fal fa-star"></i> 5.0</span>
-                                                <span class="hotel-rate-type">عالی</span>
-                                                <span class="hotel-rate-review">(2.5k بررسی)</span>
-                                            </div>
-                                            <div class="hotel-bottom">
-                                                <div class="hotel-price">
-                                                    <span class="hotel-price-amount"> 300 <span class="hotel-price-type">تومان/هر شب</span></span>
-                                                </div>
-                                                <div class="hotel-text-btn">
-                                                    <a href="#">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 col-lg-4">
-                                    <div class="hotel-item">
-                                        <div class="hotel-img">
-                                            <span class="badge">ویژه</span>
-                                            <img src="{{media_url}}img/hotel/05.jpg" alt>
-                                            <a href="#" class="add-wishlist"><i class="far fa-heart"></i></a>
-                                        </div>
-                                        <div class="hotel-content">
-                                            <h4 class="hotel-title"><a href="#">هتل وسترن گرنت پارک</a></h4>
-                                            <p><i class="far fa-location-dot"></i> 25/B جاده میلف خیابان انقلاب</p>
-                                            <div class="hotel-rate">
-                                                <span class="badge"><i class="fal fa-star"></i> 5.0</span>
-                                                <span class="hotel-rate-type">عالی</span>
-                                                <span class="hotel-rate-review">(2.5k بررسی)</span>
-                                            </div>
-                                            <div class="hotel-bottom">
-                                                <div class="hotel-price">
-                                                    <span class="hotel-price-amount"> 300 <span class="hotel-price-type">تومان/هر شب</span></span>
-                                                </div>
-                                                <div class="hotel-text-btn">
-                                                    <a href="#">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 col-lg-4">
-                                    <div class="hotel-item">
-                                        <div class="hotel-img">
-                                            <img src="{{media_url}}img/hotel/06.jpg" alt>
-                                            <a href="#" class="add-wishlist"><i class="far fa-heart"></i></a>
-                                        </div>
-                                        <div class="hotel-content">
-                                            <h4 class="hotel-title"><a href="#">هتل وسترن گرنت پارک</a></h4>
-                                            <p><i class="far fa-location-dot"></i> 25/B جاده میلف خیابان انقلاب</p>
-                                            <div class="hotel-rate">
-                                                <span class="badge"><i class="fal fa-star"></i> 5.0</span>
-                                                <span class="hotel-rate-type">عالی</span>
-                                                <span class="hotel-rate-review">(2.5k بررسی)</span>
-                                            </div>
-                                            <div class="hotel-bottom">
-                                                <div class="hotel-price">
-                                                    <span class="hotel-price-amount"> 300 <span class="hotel-price-type">تومان/هر شب</span></span>
-                                                </div>
-                                                <div class="hotel-text-btn">
-                                                    <a href="#">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                {% endfor %}
                             </div>
 
                             <div class="pagination-area my-4">
