@@ -58,16 +58,7 @@
                         <div class="booking-sort">
                             <h5>{{count}} نتیجه پیداشد</h5>
                             <div class="booking-sort-list-grid">
-                                <a class="booking-sort-grid" href="hotel-room-grid.html"><i class="far fa-grid-2"></i></a>
                                 <a class="booking-sort-list active" href="hotel-room-list.html"><i class="far fa-list-ul"></i></a>
-                            </div>
-                            <div class="col-md-3 booking-sort-box">
-                                <select class="select">
-                                    <option value="1">مرتب سازی پیشفرض</option>
-                                    <option value="2">بر اساس محبوبیت</option>
-                                    <option value="3">بر اساس پایین ترین قیمت</option>
-                                    <option value="4">بر اساس بالاترین قیمت</option>
-                                </select>
                             </div>
                         </div>
                     </div>
@@ -85,12 +76,16 @@
 
                                     <div class="room-bottom">
                                         <div class="room-price">
+                                        {% if room.count %}
                                             {% if room.get_price_by_discounts < room.price %}
                                              <span class="hotel-price-amount"> {{room.get_price_by_discounts|intcomma}} <span class="hotel-price-type">تومان/هر شب</span></span>
                                               <del style="color:red;"><span class="hotel-price-amount"> {{room.price|intcomma}} <span class="hotel-price-type">تومان/هر شب</span></span></del>
                                             {% else %}
                                             <span class="hotel-price-amount"> {{room.price|intcomma}} <span class="hotel-price-type">تومان/هر شب</span></span>
                                             {% endif %}
+                                        {% else %}
+                                             <span class="hotel-price-amount"> ناموجود <span class="hotel-price-type"></span></span>
+                                        {% endif %}
                                         </div>
                                         <div class="room-text-btn">
                                             <a href="{{room.get_absolute_url}}">نمایش جزئیات <i class="fas fa-arrow-left"></i></a>

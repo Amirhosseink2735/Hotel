@@ -124,13 +124,17 @@
                         <div class="booking-sidebar listing-side-content">
                             <div class="booking-item">
                                 <div class="listing-price">
-                                    <h4 class="listing-price-tag">کتاب پرفروش</h4>
+                                    
                                     <div class="listing-price-amount">
+                                    {% if room.count > 0 %}
                                         {% if room.get_price_by_discounts < room.price %}
                                          <span>{{room.get_price_by_discounts|intcomma}} تومان</span> <del>{{room.price|intcomma}} تومان</del>
                                         {% else %}
                                         <span>{{room.price|intcomma}} تومان</span>
                                         {% endif %}
+                                    {% else %}
+                                        <span style="color:red; text-decoration:1px solid red;">ناموجود</span>
+                                    {% endif %}
                                     </div>
                                 </div>
                                 <div class="search-form">
@@ -169,16 +173,24 @@
                          
                                             </div>
                                             <div class="listing-side-btn">
+                                        {% if room.count > 0 %}
                                                 <button type="submit" class="theme-btn"><span class="far fa-shopping-bag"></span>اکنون ثبت کن</button>
+                                        {% else %}
+                                        
+                                                <span style="color:red;">ناموجود<span>
+                                        {% endif %}
                                             {% if user.is_authenticated %}
-                                                {% if room.status_fav_room %}
+                                                
+                                                    {% if room.status_fav_room %}
                                                 <a href="#" onclick="add_favorite_room({{room.id}})" class="border-btn"><i class="fas text-danger"></i> به علاقه مندی ها اضافه شده است .</a>
-                                                {% else %}
+                                                    {% else %}
                                                 <a href="#" onclick="add_favorite_room({{room.id}})" class="border-btn"><i class="far fa-heart"></i> افزودن به علاقه مندی ها</a>
-                                                {% endif %}
+                                                    {% endif %}
                                             {% else %}
                                                 <a href="{% url "main:index" %}"  class="border-btn"><i class="far fa-heart"></i>ابتدا وارد شوید </a>
                                             {% endif %}
+                                        
+
 
                                             </div>
                                         </div>
