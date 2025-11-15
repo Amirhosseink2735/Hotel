@@ -14,6 +14,7 @@ urlpatterns = [
     path("search/",include("apps.search.urls",namespace="search")),
     path("blog/",include("apps.blog.urls",namespace="blog")),
     path("discounts/",include("apps.discounts.urls",namespace="dis")),
+    path("warehouse/",include("apps.warehouse.urls",namespace="war")),
     
     
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

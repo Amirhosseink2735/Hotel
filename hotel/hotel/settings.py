@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "apps.search.apps.SearchConfig",
     "apps.blog.apps.BlogConfig",
     "apps.discounts.apps.DiscountsConfig",
+    "apps.warehouse.apps.WarehouseConfig",
     
 ]
 
