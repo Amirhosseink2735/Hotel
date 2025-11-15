@@ -41,6 +41,8 @@ class Submit_Booking_Hotel(LoginRequiredMixin,View):
             reservation=reserv,
             price=price,
         )
+        room.count=room.count-1
+        room.save()
         
         
         
@@ -49,10 +51,4 @@ class Submit_Booking_Hotel(LoginRequiredMixin,View):
         return redirect("rooms:show_room",slug)
 
 #---------------------------------------------------------------------------------------
-
-
-
-
-
-
 
