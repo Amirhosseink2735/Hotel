@@ -4,7 +4,51 @@
 
 
 {% block content %}
-
+                    <div class="user-profile-wrapper">
+                        <div class="col-lg-12 mb-4">
+                            <div class="user-profile-card">
+                                <h4 class="user-profile-card-title">بروزرسانی مشخصات پروفایل</h4>
+                                <div class="user-profile-form">
+                                    <form action="#" method="post">
+                                        {% csrf_token %}
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>نام کوچک</label>
+                                                  {{form.name}}
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>نام خانوادگی</label>
+                                                    {{form.family}}
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>ایمیل</label>
+                                                  {{form.email}}
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>تلفن</label>
+                                                    {{form.mobile_number}}
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label>آدرس</label>
+                                                   {{form.address}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="theme-btn mt-4">آپدیت مشخصات پروفایل <i class="far fa-user"></i></button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
 
 

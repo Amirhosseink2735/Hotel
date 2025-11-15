@@ -101,7 +101,19 @@ class ChangePassForm(forms.Form):
 
         return cleaned_data
 
+#----------------------------------------------------------------
 
+#برای تنظیمات در پنل کاربری 
+class SettingForm(forms.Form):
+    name=forms.CharField(label="",widget=forms.TextInput(attrs={"class":"form-control","placeholder":"نام کوچک","type":"text"}))
+    
+    family=forms.CharField(label="",widget=forms.TextInput(attrs={"class":"form-control","placeholder":"نام خانوادگی ","type":"text"}))
+    
+    email=forms.CharField(label="",widget=forms.TextInput(attrs={"class":"form-control","placeholder":"ایمیل","type":"text"}))
+   
+    mobile_number=forms.CharField(label="",widget=forms.TextInput(attrs={"class":"form-control","placeholder":"شماره موبایل","type":"text"}))
+
+    address=forms.CharField(label="",widget=forms.TextInput(attrs={"class":"form-control","placeholder":"آدرس ","type":"text"}))
 
 
 #----------------------------------------------------------------

@@ -2,7 +2,7 @@ from django.shortcuts import render,redirect,get_object_or_404
 from django.views import View
 from django.db.models import Q,Min
 from .models import Customuser,Customer
-from .forms import RegisterForm,LoginForm,ForgotForm,Verify_Form,ChangePassForm
+from .forms import RegisterForm,LoginForm,ForgotForm,Verify_Form,ChangePassForm,SettingForm
 from django.contrib import messages
 from utils import create_random_code
 from django.contrib.auth import login,logout,authenticate
@@ -369,14 +369,64 @@ def delete_from_wishlist(request,slug):
     return redirect('accounts:show_wishlist')
 #-----------------------------------------------------
 
+#برای تنظیمات در پنل کاربری 
+class Setting(LoginRequiredMixin,View):
+    def get(self,request):
+        user=request.user
+        try:
+            customer=Customer.objects.get(user=user)
+            initial_dict={
+                "name":user.name,
+                "family":user.family,
+                "email":user.email,
+                "mobile_number":user.mobile_number,
+                "address":customer.address
+            }
+        except:
+            initial_dict={
+                "name":user.name,
+                "family":user.family,
+                "email":user.email,
+                "mobile_number":user.mobile_number,
+            }          
+        form=SettingForm(initial=initial_dict)
+
+        return render(request,"accounts/setting.html",{"form":form})
+
+    def post(self,request):
+        user=request.user
+        form=SettingForm(request.POST)
+        if form.is_valid():
+            cd=form.cleaned_data
+            try:
+                customer=get_object_or_404(Customer,user=user)
+                customer.phone_numbe=cd["mobile_number"]
+                customer.address=cd["address"]
+                customer.save()          
+                user.name=cd["name"]
+                user.family=cd["family"]
+                user.email=cd["email"]
+                user.mobile_number=cd['mobile_number']
+                user.save()
+                messages.success(request,"اطلاعات با موفقیت تغییر کرد.")
+                return redirect("accounts:setting")
+            except:
+                user.name=cd["name"]
+                user.family=cd["family"]
+                user.email=cd["email"]
+                user.mobile_number=cd['mobile_number']
+                user.save()
+                messages.success(request,"اطلاعات با موفقیت تغییر کرد.")
+                return redirect("accounts:setting")
+        else:
+            messages.error(request,"فرم نامعتبر است .","danger")
+            return redirect("accounts:setting")
+        
+                  
 
 
 
-
-
-
-
-
+#-----------------------------------------------------
 
 
 
