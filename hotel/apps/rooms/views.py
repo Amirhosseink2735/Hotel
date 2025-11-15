@@ -33,8 +33,8 @@ def popular_destinations(request):
 class Show_hotel_with_type_of_room(View):
     def get(self,request,slug):
         type1=get_object_or_404(Room,slug=slug)
-        hotels=Hotel.objects.filter(hotel_rooms__room_type=type1).distinct()
-        count=Hotel.objects.filter(hotel_rooms__room_type=type1).count()
+        hotels=Hotel.objects.filter(Q(hotel_rooms__room_type=type1)&Q(is_active=True)).distinct()
+        count=Hotel.objects.filter(Q(hotel_rooms__room_type=type1)&Q(is_active=True)).count()
         
         facility_list=request.GET.getlist("facility")
         if facility_list:
@@ -104,8 +104,8 @@ class Hotel_Details(View):
 class Hotels_in_City(View):
     def get(self,request,slug):
         city=get_object_or_404(City,slug=slug)
-        hotels=city.city_of_hotel.all().distinct()
-        count=city.city_of_hotel.all().count()
+        hotels=city.city_of_hotel.filter(Q(is_active=True)).distinct()
+        count=city.city_of_hotel.filter(Q(is_active=True)).count()
         
         
         facility_list=request.GET.getlist("facility")
